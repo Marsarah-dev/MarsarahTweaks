@@ -7,51 +7,16 @@ IMPLEMENTED - NOT RELEASED
 
 A. Fixes
 ------------------------------
-* Creature Unleveler By Boss
-  - Fixed an issue where creature level modifications from previously defeated bosses could be lost when loading into a world with advanced boss progression.
-  - Boss-based modifications are now cumulative, ensuring that earlier maximum level and minimum spawn distance changes are preserved throughout progression.
   
 B. Updates
 ------------------------------
-* Food And Mead Modifications
-  - Added Deep North food recipe modifications.
-  - Increased crafting outputs from 1 to 2 for ten foods and from 3 to 4 for Pancakes.
-  - Adjusted ingredient requirements for ten Deep North foods.
-  - Increased stack sizes from 10 to 20 for 16 food items, including uncooked variants.
-  - Moved Oat Milk crafting from Mead Kettil to Cauldron, requiring level 6.
-
-* Standardized Food Durations
-  - Increased the duration of the following foods from 25 to 30 minutes:
-    - Smoked Moose Meat
-    - Oat Milk
-    - Kale Chips
-    - Lingonberry Juice
-    - Meatballs and Poteitr
-    - Baked Poteitr
-    - Smoked Fish
-  - Increased the duration of the following foods from 20 to 25 minutes:
-    - Cooked Moose Meat
-    - Cooked Seal Blubber
-
-* Better Creature Drops
-  - Increased Memorial Coal drop chance from Krigen (both variants) from 20% to 30%.
-  - Increased Frostfire and Thunderblood Essence drop chances from Fallen Warriors from 50% to 75% each.
-
-* Creature Unleveler By Boss
-  - Further increased level-up chances for Mistlands creatures after defeating Fader:
-    - Seekers and Ticks: 30%.
-    - Seeker Soldiers: 25%.
-    - Hares, other-biome Seekers and Seeker Brood: 20%.
-    - Gjall: 15%.
-  - Increased level-up chances for Ashlands Charred Warriors, Marksmen, Twitchers and Asksvin to 15% after defeating Fader.
-  - Enabled one-star Voltures with a 10% level-up chance after defeating Fader.
-  - Deep North creature difficulty remains unchanged.
+* Cheaper Build Pieces
+  - Added cost reductions for Deep North furniture, lighting, storage, rugs, architectural pieces and crafting stations.
+  - Reduced the construction costs of Long Heavy Table, Bone Throne, Stone Throne, Raven Throne, Dragon Bed and Darkwood Chair.
+  - Further reduced the construction costs of Black Marble Throne and Sap Extractor.
 
 C. New Features
 ------------------------------
-* Nighttime Jotun Spawns
-  - Krigen and Hexen can now spawn at night. 
-  - 7% spawn chance and 45 minutes interval
 
 D. Others
 ------------------------------
@@ -72,7 +37,6 @@ TO IMPLEMENT
 
 A. Grind Reduction
 -------------------------------
-* Review new build-piece costs.
 
 B. Balance
 -------------------------------
@@ -82,7 +46,6 @@ B. Balance
 C. Features
 -------------------------------
 * Add/verify Progression Halt for Deep North.
-* Review Creature Unleveler handling Deep North.
 * Forge of Potential revamp
   - Completely review and redesign the Forge of Potential mechanics.
   - Begin only after completing all remaining Deep North updates across MarsarahTweaks, MarsarahUI and MarsarahBuildPieces.

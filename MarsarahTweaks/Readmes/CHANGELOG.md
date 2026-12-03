@@ -1,5 +1,13 @@
 ## <strong> 📜 Version History </strong>
 
+v1.11.1
+- **Updates:**
+  - **Cheaper Build Pieces Amounts**
+    - Added cost reductions for Deep North furniture, lighting, storage, rugs, architectural pieces and crafting stations.
+    - Added cost reductions for Long Heavy Table, Bone Throne, Stone Throne, Raven Throne, Dragon Bed and Darkwood Chair.
+    - Further reduced the construction costs of Black Marble Throne and Sap Extractor.
+    - A total of 21 build pieces have received new or further cost reductions.
+
 v1.11.0
 - **Fixes:**
   - **Creature Unleveler By Boss**

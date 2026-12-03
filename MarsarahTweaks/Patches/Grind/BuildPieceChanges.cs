@@ -335,7 +335,8 @@ namespace MarsarahTweaks.Patches.Grind
 			{
 				"$piece_blackmarble_throne", new Dictionary<string, int> // Black Marble Throne
 				{
-					{ "Copper", 4 } // 5
+					{ "BlackMarble", 10 }, // 20
+					{ "Copper", 2 } // 5
 				}
 			},
 			{ "$piece_blackmarble2x1x1", new Dictionary<string, int>
@@ -417,7 +418,7 @@ namespace MarsarahTweaks.Patches.Grind
 			{ "$piece_sapcollector", new Dictionary<string, int>
 				{
 					{ "YggdrasilWood", 5 }, // 10
-					{ "BlackMetal", 3 } // 5
+					{ "BlackMetal", 2 } // 5
 				}
 			},
 			{ "$piece_magetable", new Dictionary<string, int>
@@ -674,6 +675,103 @@ namespace MarsarahTweaks.Patches.Grind
 			{ "$piece_rug_asksvin", new Dictionary<string, int>
 				{
 					{ "AskHide", 3 } // 4
+				}
+			},
+			{ "$piece_hoodedlantern", new Dictionary<string, int> // Hooded Lantern
+				{
+					{ "Frostwood", 1 } // 3
+				}
+			},
+			{ "$piece_chestwarderobe", new Dictionary<string, int> // Wardrobe
+				{
+					{ "BlackMetal", 4 } // 6
+				}
+			},
+			{ "$piece_table_runed", new Dictionary<string, int> // Long Carved Table
+				{
+					{ "Frostwood", 10 }, // 20
+					{ "IronNails", 10 } // 20
+				}
+			},
+			{ "$piece_table_oak", new Dictionary<string, int> // Long Heavy Table
+				{
+					{ "FineWood", 10 }, // 20
+					{ "IronNails", 10 } // 20
+				}
+			},
+			{ "$piece_table_runed_small", new Dictionary<string, int> // Square Carved Table
+				{
+					{ "IronNails", 4 } // 6
+				}
+			},
+			{ "$piece_moose_throne", new Dictionary<string, int> // Moose Throne
+				{
+					{ "Frostwood", 10 } // 15
+				}
+			},
+			{ "$piece_bone_throne", new Dictionary<string, int> // Bone Throne
+				{
+					{ "Grausten", 10 } // 20
+				}
+			},
+			{ "$piece_stonethrone", new Dictionary<string, int> // Stone Throne
+				{
+					{ "Stone", 10 } // 20
+				}
+			},
+			{ "$piece_throne01", new Dictionary<string, int> // Raven Throne
+				{
+					{ "FineWood", 10 } // 20
+				}
+			},
+			{ "$piece_bed02", new Dictionary<string, int> // Dragon Bed
+				{
+					{ "FineWood", 20 } // 40
+				}
+			},
+			{ "$piece_darkwoodchair", new Dictionary<string, int> // Darkwood Chair
+				{
+					{ "IronNails", 4 } // 5
+				}
+			},
+			{ "$piece_rug_seal", new Dictionary<string, int> // Sealskin Rug
+				{
+					{ "SealHide", 3 } // 4
+				}
+			},
+			{ "$piece_rug_moose", new Dictionary<string, int> // Moose Hide Carpet
+				{
+					{ "MooseHide", 3 } // 4
+				}
+			},
+			{ "$piece_stave_wall", new Dictionary<string, int> // Timber Wall
+				{
+					{ "Frostwood", 2 } // 4
+				}
+			},
+			{ "$piece_deco_stave_wall", new Dictionary<string, int> // Lathed Timber Wall
+				{
+					{ "Frostwood", 2 } // 4
+				}
+			},
+			{ "$piece_stavegate", new Dictionary<string, int> // Timberwood Gate
+				{
+					{ "Frostwood", 20 } // 24
+				}
+			},
+			{ "$piece_drawbridge_dn", new Dictionary<string, int> // Timberwood Drawbridge
+				{
+					{ "Frostwood", 20 } // 24
+				}
+			},
+			{ "$piece_frostfoundry", new Dictionary<string, int> // Frost Foundry
+				{
+					{ "Iron", 10 } // 15
+				}
+			},
+			{ "$piece_magetable_ext4", new Dictionary<string, int>
+				{
+					{ "NornThread", 5 } // 10
 				}
 			}
 		};

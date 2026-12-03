@@ -1,4 +1,4 @@
-Marsarah Tweaks v1.11.0
+Marsarah Tweaks v1.11.1
 ================================================================
 This mod is a port of my previous project, MarsarahMod which is now deprecated. It features numerous code optimizations and fixes, along with ServerSync integration and several new features.
 This mod changes many aspects of the game so it's advised to look through and read the description or the config file, to decide which features to enable and which to turn off.  
@@ -21,9 +21,8 @@ If updating from an older version of Marsarah Tweaks that still contained the cu
 DEVELOPMENT NOTES
 ================================================================
 DEEP NORTH / SPOILER NOTE:
-Deep North support is being added progressively. Since version 1.9.0, the mod includes changes to Deep North gear recipes, upgrades, armor stats, weapon balance, creature drops, trophy rates, weather and resources.
-
-I am still playing through the new biome myself and want to experience the remaining content without spoiling it. Features such as build-piece costs, Automatic Progression Halt and Creature Unleveler will be reviewed for Deep North as I progress further.
+Deep North support is being added progressively. Since version 1.9.0, the mod includes changes to Deep North gear recipes, upgrades, armor stats, weapon balance, creature drops, trophy rates, weather, resources and build-piece costs.
+I am still playing through the new biome myself and want to experience the remaining content without spoiling it. Features such as Automatic Progression Halt and Creature Unleveler will be reviewed for Deep North as I progress further.
 
 AI USAGE DISCLOSURE:
 Marsarah Tweaks grew out of my original MarsarahMod project, whose code I initially wrote myself. AI tools were later used to assist with porting that code into Marsarah Tweaks and are now used as part of my development workflow for tasks such as debugging, refactoring, compatibility updates, researching game API changes, and documentation.
@@ -961,7 +960,8 @@ All other material requirements, armor mould costs and staff recipes remain unch
   • Stone:        8  → 3
 
 - Black Marble Throne
-  • Copper:       5  → 4
+  • Black Marble:  20 → 10
+  • Copper:        5  → 2
 
 - Black Marble 2x1x1
   • Black Marble: 4  → 3
@@ -1013,7 +1013,7 @@ All other material requirements, armor mould costs and staff recipes remain unch
 
 - Sap Collector
   • Yggdrasil Wood: 10 → 5
-  • Black Metal:    5  → 3
+  • Black Metal:    5  → 2
 
 - Galdr Table
   • Yggdrasil Wood: 20 → 10
@@ -1161,6 +1161,65 @@ All other material requirements, armor mould costs and staff recipes remain unch
 
 - Asksvin Rug 
   • Hide:           4  → 3
+
+- Hooded Lantern
+  • Timber:         3  → 1
+
+- Wardrobe
+  • Black Metal:    6  → 4
+
+- Long Carved Table
+  • Timber:         20 → 10
+  • Iron Nails:     20 → 10
+
+- Long Heavy Table
+  • Fine Wood:      20 → 10
+  • Iron Nails:     20 → 10
+
+- Square Carved Table
+  • Iron Nails:     6  → 4
+
+- Moose Throne
+  • Timber:         15 → 10
+
+- Bone Throne
+  • Grausten:       20 → 10
+
+- Stone Throne
+  • Stone:          20 → 10
+
+- Raven Throne
+  • Fine Wood:      20 → 10
+
+- Dragon Bed
+  • Fine Wood:      40 → 20
+
+- Darkwood Chair
+  • Iron Nails:     5  → 4
+
+- Sealskin Rug
+  • Seal Pelt:      4  → 3
+
+- Moose Hide Carpet
+  • Moose Hide:     4  → 3
+
+- Timber Wall
+  • Timber:         4  → 2
+
+- Lathed Timber Wall
+  • Timber:         4  → 2
+
+- Timberwood Gate
+  • Timber:         24 → 20
+
+- Timberwood Drawbridge
+  • Timber:         24 → 20
+
+- Frost Foundry
+  • Iron:           15 → 10
+
+- Galdr Table Extension (Deep North)
+  • Nornathread:    10 → 5
 
 
 ------------- [Alternate Build Pieces Materials] ---------------
@@ -3098,6 +3157,14 @@ All other resource stack sizes remain unchanged.
 
 VERSION HISTORY
 ================================================================
+
+v1.11.1
+- Updates:
+  - Cheaper Build Pieces Amounts
+    - Added cost reductions for Deep North furniture, lighting, storage, rugs, architectural pieces and crafting stations.
+    - Added cost reductions for Long Heavy Table, Bone Throne, Stone Throne, Raven Throne, Dragon Bed and Darkwood Chair.
+    - Further reduced the construction costs of Black Marble Throne and Sap Extractor.
+    - A total of 21 build pieces have received new or further cost reductions.
 
 v1.11.0
 - Fixes:

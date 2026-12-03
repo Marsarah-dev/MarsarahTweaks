@@ -1,6 +1,6 @@
 # <strong> Marsarah Tweaks </strong>
 
-**Version:** 1.11.0  
+**Version:** 1.11.1  
 **Author:** Marsarah
 
 ---
@@ -24,10 +24,8 @@ If updating from an older version of Marsarah Tweaks that still contained the cu
 
 ## **Development Notes**
 
-
-**Deep North / Spoiler Note:** Since version 1.9.0, the mod includes support for Deep North gear, resources, weather and creature drops across several existing features, along with new balance options.
-
-I am still playing through the biome myself and want to experience the remaining content without spoilers. More Deep North support, including build-piece adjustments and progression-related features, is planned as I continue my playthrough.
+**Deep North / Spoiler Note:** Since version 1.9.0, the mod includes support for Deep North gear, resources, weather, creature drops and build pieces across several existing features, along with new balance options.
+I am still playing through the biome myself and want to experience the remaining content without spoilers. More Deep North support, including progression-related features, is planned as I continue my playthrough.
 
 **AI Usage Disclosure:** Marsarah Tweaks grew out of my original MarsarahMod project, whose code I initially wrote myself. 
 AI tools were later used to assist with porting that code into Marsarah Tweaks and are now used as part of my development workflow for tasks such as debugging, refactoring, compatibility updates, researching game API changes, and documentation. 

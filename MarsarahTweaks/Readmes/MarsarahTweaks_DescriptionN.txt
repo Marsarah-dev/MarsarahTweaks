@@ -1,6 +1,6 @@
 [size=5][b]Marsarah Tweaks[/b][/size]
 
-[b]Version:[/b] 1.11.0
+[b]Version:[/b] 1.11.1
 [b]Author:[/b] Marsarah  
 
 [line]
@@ -24,9 +24,8 @@ If updating from an older version of Marsarah Tweaks that still contained the cu
 
 [size=4][b]Development Notes[/b][/size]
 
-[b]Deep North / Spoiler Note:[/b] Since version 1.9.0, the mod includes support for Deep North gear, resources, weather and creature drops across several existing features, along with new balance options.
-
-I am still playing through the biome myself and want to experience the remaining content without spoilers. More Deep North support, including build-piece adjustments and progression-related features, is planned as I continue my playthrough.
+[b]Deep North / Spoiler Note:[/b] Since version 1.9.0, the mod includes support for Deep North gear, resources, weather, creature drops and build pieces across several existing features, along with new balance options.
+I am still playing through the biome myself and want to experience the remaining content without spoilers. More Deep North support, including progression-related features, is planned as I continue my playthrough.
 
 [b]AI Usage Disclosure:[/b] Marsarah Tweaks grew out of my original MarsarahMod project, whose code I initially wrote myself. 
 AI tools were later used to assist with porting that code into Marsarah Tweaks and are now used as part of my development workflow for tasks such as debugging, refactoring, compatibility updates, researching game API changes, and documentation. 
@@ -1028,6 +1027,14 @@ Blaxxun-bloop - for ServerSync
 
 
 [size=5][b]📜 Version History[/b][/size]
+
+[size=4][b]v1.11.1[/b][/size]
+- [b]Updates:[/b]
+  - [b]Cheaper Build Pieces Amounts:[/b]
+    - Added cost reductions for Deep North furniture, lighting, storage, rugs, architectural pieces and crafting stations.
+    - Added cost reductions for Long Heavy Table, Bone Throne, Stone Throne, Raven Throne, Dragon Bed and Darkwood Chair.
+    - Further reduced the construction costs of Black Marble Throne and Sap Extractor.
+    - A total of 21 build pieces have received new or further cost reductions.
 
 [size=4][b]v1.11.0[/b][/size]
 - [b]Fixes:[/b]
