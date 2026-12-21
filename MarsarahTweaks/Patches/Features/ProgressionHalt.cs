@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Emit;
 using System.Security.AccessControl;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -69,6 +70,103 @@ namespace MarsarahTweaks.Patches.Features
 				log.Info($"Prevented creature drops for {prefabName} because it is progression halted.");
 
 				return false;
+			}
+		}
+
+		[HarmonyPatch(typeof(FishingFloat), nameof(FishingFloat.Catch))]
+		class ProgressionHaltFishing_Patch
+		{
+			private static readonly Dictionary<string, List<string>> fishingResourceRestrictions = new Dictionary<string, List<string>>()
+			{
+				{ "Eikthyr", new List<string> { "TinOre", "CopperOre", "TrollHide", "CarrotSeeds", "SurtlingCore" } },
+				{ "The Elder", new List<string> { "IronOre", "Chain", "Ooze" } },
+				{ "Bonemass", new List<string> { "Obsidian", "Silver", "OnionSeeds" } },
+				{ "Moder", new List<string> { "BlackMetalScrap", "Barley" } },
+				{ "Yagluth", new List<string> { "Softtissue", "JuteBlue", "Sap" } },
+				{ "The Queen", new List<string> { "FlametalOreNew", "Grausten" } }
+			};
+
+			private static bool IsFishingResourceHalted(string prefabName, out string bossName)
+			{
+				bossName = null;
+
+				if (prefabName == "Chitin")
+				{
+					bossName = ConfigManager.HaltOceanBehindElderEnabled.Value ? "The Elder" : "Bonemass";
+
+					return !GlobalKeyChecker.IsBossDefeated(bossName);
+				}
+
+				foreach (var restriction in fishingResourceRestrictions)
+				{
+					if (restriction.Value.Contains(prefabName) && !GlobalKeyChecker.IsBossDefeated(restriction.Key))
+					{
+						bossName = restriction.Key;
+						return true;
+					}
+				}
+
+				return false;
+			}
+
+			private static List<ItemDrop.ItemData> FilterFishingBonusLoot(List<ItemDrop.ItemData> drops)
+			{
+				if (!ConfigManager.AutomaticProgressionHaltEnabled.Value) return drops;
+				if (drops == null || drops.Count == 0) return drops;
+
+				List<ItemDrop.ItemData> filteredDrops = new List<ItemDrop.ItemData>();
+
+				foreach (ItemDrop.ItemData item in drops)
+				{
+					if (item != null && item.m_dropPrefab != null)
+					{
+						string prefabName = item.m_dropPrefab.name;
+
+						if (IsFishingResourceHalted(prefabName, out string bossName))
+						{
+							log.Info($"Prevented fishing bonus loot {prefabName} (x{item.m_stack}) because it is progression halted behind {bossName}.");
+							continue;
+						}
+					}
+
+					filteredDrops.Add(item);
+				}
+
+				return filteredDrops;
+			}
+
+			static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+			{
+				List<CodeInstruction> codes = instructions.ToList();
+
+				MethodInfo getDropListItemsMethod = AccessTools.Method(typeof(DropTable), nameof(DropTable.GetDropListItems), Type.EmptyTypes);
+				MethodInfo filterFishingBonusLootMethod = AccessTools.Method(typeof(ProgressionHaltFishing_Patch), nameof(FilterFishingBonusLoot));
+
+				if (getDropListItemsMethod == null || filterFishingBonusLootMethod == null)
+				{
+					log.Error("Failed to resolve methods for the fishing bonus loot transpiler.");
+					return codes;
+				}
+
+				List<int> matchingIndices = new List<int>();
+
+				for (int i = 0; i < codes.Count; i++)
+				{
+					if (codes[i].Calls(getDropListItemsMethod))
+						matchingIndices.Add(i);
+				}
+
+				if (matchingIndices.Count != 1)
+				{
+					log.Error($"Fishing bonus loot transpiler expected one GetDropListItems call but found {matchingIndices.Count}. Patch not applied.");
+					return codes;
+				}
+
+				codes.Insert(matchingIndices[0] + 1, new CodeInstruction(OpCodes.Call, filterFishingBonusLootMethod));
+
+				log.Info("Fishing bonus loot transpiler applied successfully.");
+
+				return codes;
 			}
 		}
 

@@ -20,6 +20,7 @@ namespace MarsarahTweaks.Debugging
 		private const bool ScanContainersEnabled = false;
 		private const bool ScanConstructionPiecesEnabled = false;
 		private const bool ScanDestructiblesEnabled = false;
+		private const bool ScanFishingBonusLootEnabled = false;
 
 		[HarmonyPatch(typeof(ZNetScene), "Awake")]
 		private static class ZNetScene_Awake_Patch
@@ -53,6 +54,9 @@ namespace MarsarahTweaks.Debugging
 
 					if (ScanDestructiblesEnabled)
 						ScanDestructibles(__instance);
+
+					if (ScanFishingBonusLootEnabled)
+						ScanFishingBonusLoot(__instance);
 				}
 				catch (Exception ex)
 				{
@@ -696,6 +700,61 @@ namespace MarsarahTweaks.Debugging
 			log.Info($"Destructible scan errors: {errorCount}");
 
 			log.Info("=== DESTRUCTIBLE SCANNER END ===", footer: true);
+		}
+
+		// =======================================================================
+		// Fishing bonus loot
+		// =======================================================================
+
+		private static void ScanFishingBonusLoot(ZNetScene instance)
+		{
+			log.Info("=== FISHING BONUS LOOT SCANNER START ===", header: true);
+			log.Info($"Automatic Progression Halt: {ConfigManager.AutomaticProgressionHaltEnabled.Value}");
+
+			int fishCount = 0;
+			int fishWithBonusLootCount = 0;
+			int emptyDropTableCount = 0;
+			int errorCount = 0;
+
+			HashSet<GameObject> prefabs = CollectPrefabs(instance);
+
+			foreach (GameObject prefab in prefabs.OrderBy(x => x.name, StringComparer.Ordinal))
+			{
+				Fish fish = prefab.GetComponent<Fish>();
+				if (fish == null) continue;
+
+				fishCount++;
+
+				try
+				{
+					log.Info($"=== FISH BEGIN: {prefab.name} ===");
+					log.Info($"Name token: {fish.m_name}");
+
+					DropTable bonusLoot = fish.m_extraDrops;
+
+					if (bonusLoot == null || bonusLoot.m_drops == null || bonusLoot.m_drops.Count == 0)
+						emptyDropTableCount++;
+					else
+						fishWithBonusLootCount++;
+
+					LogDropTable(bonusLoot, "Fishing bonus loot");
+
+					log.Info($"=== FISH END: {prefab.name} ===");
+				}
+				catch (Exception ex)
+				{
+					errorCount++;
+					log.Error($"Failed to scan fish {prefab.name}: {ex}");
+				}
+			}
+
+			log.Info($"Unique registered prefabs: {prefabs.Count}");
+			log.Info($"Fish prefabs: {fishCount}");
+			log.Info($"Fish with bonus loot entries: {fishWithBonusLootCount}");
+			log.Info($"Empty bonus loot tables: {emptyDropTableCount}");
+			log.Info($"Fishing scan errors: {errorCount}");
+
+			log.Info("=== FISHING BONUS LOOT SCANNER END ===", footer: true);
 		}
 
 		// =======================================================================
