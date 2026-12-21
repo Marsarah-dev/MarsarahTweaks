@@ -19,7 +19,7 @@ namespace MarsarahTweaks.Patches.Features
 {
 	internal class ProgressionHalt
 	{
-		private static readonly LogManager log = new LogManager("Progression Halt", LogManager.LogLevel.Warning);
+		private static readonly LogManager log = new LogManager("Progression Halt", LogManager.LogLevel.Info);
 
 		private static readonly HashSet<string> haltedMobPrefabs = new HashSet<string>();
 		private static readonly Dictionary<string, List<string>> chestResourceRestrictions = new Dictionary<string, List<string>>()
@@ -801,6 +801,30 @@ namespace MarsarahTweaks.Patches.Features
 						//"Ashlands_WallBlock_1x2x2",
 						//"Ashlands_WallBlock_base",
 					}
+				},
+				{
+					"Fader", new List<string>
+					{
+						"Barka",
+						"BlobMork",
+						"BlobMorkMini",
+						"DvergerDeepNorth",
+						"Elaking",
+						"ElakingLantern",
+						"ElakingMole",
+						"FallenWarrior", // Check this
+						//"Frysling", // Frozen surtling????
+						"GoblinDeepNorth",
+						"Greydwarf_Frozen",
+						"Greydwarf_Shaman_Frozen",
+						"JotunWarrior",
+						"JotunWarriorDualWield",
+						"JotunWitch",
+						"Moose",
+						"Seal",
+						"Seal_Pup",
+						"Skeleton_DeepNorth",
+					}
 				}
 			};
 			private static readonly List<string> oceanPrefabs = new List<string>()
@@ -1042,6 +1066,15 @@ namespace MarsarahTweaks.Patches.Features
 					RestoreDropsForBoss(instance, "The Queen");
 				}
 
+				if (!GlobalKeyChecker.FaderDefeated)
+				{
+					HaltDropsForBoss(instance, "Fader");
+				}
+				else
+				{
+					RestoreDropsForBoss(instance, "Fader");
+				}
+
 				if (!GlobalKeyChecker.ElderDefeated && ConfigManager.HaltOceanBehindElderEnabled.Value)
 				{
 					HaltOceanPrefabs(instance);
@@ -1070,6 +1103,7 @@ namespace MarsarahTweaks.Patches.Features
 				RestoreDrops("dvergrprops");
 				RestoreDrops("dvergrtown");
 				RestoreDropsForBoss(instance, "The Queen");
+				RestoreDropsForBoss(instance, "Fader");
 				RestoreOceanPrefabs(instance);
 			}
 

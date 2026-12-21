@@ -10,10 +10,6 @@ A. Fixes
   
 B. Updates
 ------------------------------
-* Cheaper Build Pieces
-  - Added cost reductions for Deep North furniture, lighting, storage, rugs, architectural pieces and crafting stations.
-  - Reduced the construction costs of Long Heavy Table, Bone Throne, Stone Throne, Raven Throne, Dragon Bed and Darkwood Chair.
-  - Further reduced the construction costs of Black Marble Throne and Sap Extractor.
 
 C. New Features
 ------------------------------
@@ -26,10 +22,21 @@ E. Test
 
 F. In Progress
 ------------------------------
+* Add/verify Progression Halt for Deep North.
+* Add Boss Halt - make it so only server admins can summon a boss.
 
 ============================================================
 TO IMPLEMENT
 ============================================================
+
+0. Personal High Prio
+* Investigate skull splittur max upgrade eligibility within its own biome with gear upgrade unlock (discovered while investigating in MFOP)
+  - Prefab: BattleaxeSkullSplittur
+  - Recipe: Recipe_BattleaxeSkullSplittur
+* Reduce creature damage to structures only. Esp DN.
+* OR Add Shield Generator structure repair. 
+* Add Shield Generator farming in DN.
+* Red Jute has a weight of 2, just like Grausten....
 
 0. Requests
 -------------------------------
@@ -45,7 +52,6 @@ B. Balance
 
 C. Features
 -------------------------------
-* Add/verify Progression Halt for Deep North.
 * Forge of Potential revamp
   - Completely review and redesign the Forge of Potential mechanics.
   - Begin only after completing all remaining Deep North updates across MarsarahTweaks, MarsarahUI and MarsarahBuildPieces.

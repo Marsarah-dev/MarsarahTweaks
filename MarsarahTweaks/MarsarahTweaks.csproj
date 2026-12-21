@@ -88,6 +88,7 @@
   <ItemGroup>
     <Compile Include="Debugging\EquipmentIdentityLogger.cs" />
     <Compile Include="Debugging\ForgeOfPotentialLogger.cs" />
+    <Compile Include="Debugging\ProgressionHaltScanner.cs" />
     <Compile Include="Debugging\SeabedDepthDebug.cs" />
     <Compile Include="Managers\ConfigManager.cs" />
     <Compile Include="Managers\LogManager.cs" />
