@@ -19,6 +19,7 @@ namespace MarsarahTweaks.Debugging
 		private const bool ScanTreesAndLogsEnabled = false;
 		private const bool ScanContainersEnabled = false;
 		private const bool ScanConstructionPiecesEnabled = false;
+		private const bool ScanDestructiblesEnabled = false;
 
 		[HarmonyPatch(typeof(ZNetScene), "Awake")]
 		private static class ZNetScene_Awake_Patch
@@ -49,6 +50,9 @@ namespace MarsarahTweaks.Debugging
 
 					if (ScanConstructionPiecesEnabled)
 						ScanConstructionPieces(__instance);
+
+					if (ScanDestructiblesEnabled)
+						ScanDestructibles(__instance);
 				}
 				catch (Exception ex)
 				{
@@ -588,6 +592,110 @@ namespace MarsarahTweaks.Debugging
 			log.Info($"Construction piece scan errors: {errorCount}");
 
 			log.Info("=== CONSTRUCTION PIECE SCANNER END ===", footer: true);
+		}
+
+		// =======================================================================
+		// Destructibles and DropOnDestroyed
+		// =======================================================================
+
+		private static void ScanDestructibles(ZNetScene instance)
+		{
+			log.Info("=== DESTRUCTIBLE SCANNER START ===", header: true);
+			log.Info($"Automatic Progression Halt: {ConfigManager.AutomaticProgressionHaltEnabled.Value}");
+
+			int prefabCount = 0;
+			int destructibleCount = 0;
+			int dropOnDestroyedCount = 0;
+			int combinedCount = 0;
+			int errorCount = 0;
+
+			HashSet<GameObject> prefabs = CollectPrefabs(instance);
+
+			foreach (GameObject prefab in prefabs.OrderBy(x => x.name, StringComparer.Ordinal))
+			{
+				Destructible destructible = prefab.GetComponent<Destructible>();
+				DropOnDestroyed dropOnDestroyed = prefab.GetComponent<DropOnDestroyed>();
+
+				if (destructible == null && dropOnDestroyed == null) continue;
+
+				prefabCount++;
+
+				if (destructible != null)
+					destructibleCount++;
+
+				if (dropOnDestroyed != null)
+					dropOnDestroyedCount++;
+
+				if (destructible != null && dropOnDestroyed != null)
+					combinedCount++;
+
+				try
+				{
+					log.Info($"=== DESTRUCTIBLE BEGIN: {prefab.name} ===");
+
+					log.Info($"Has Destructible component: {destructible != null}");
+					log.Info($"Has DropOnDestroyed component: {dropOnDestroyed != null}");
+					log.Info($"Has WearNTear component: {prefab.GetComponent<WearNTear>() != null}");
+					log.Info($"Has Piece component: {prefab.GetComponent<Piece>() != null}");
+					log.Info($"Has Pickable component: {prefab.GetComponent<Pickable>() != null}");
+					log.Info($"Has PickableItem component: {prefab.GetComponent<PickableItem>() != null}");
+					log.Info($"Has Container component: {prefab.GetComponent<Container>() != null}");
+					log.Info($"Has SpawnArea component: {prefab.GetComponent<SpawnArea>() != null}");
+					log.Info($"Has CreatureSpawner component: {prefab.GetComponent<CreatureSpawner>() != null}");
+
+					if (destructible != null)
+					{
+						log.Info("--- Destructible ---");
+
+						log.Info($"Destructible type: {destructible.m_destructibleType}");
+						log.Info($"Health: {destructible.m_health}");
+						log.Info($"Minimum tool tier: {destructible.m_minToolTier}");
+						log.Info($"Minimum damage threshold: {destructible.m_minDamageTreshold}");
+						log.Info($"Time to live: {destructible.m_ttl}");
+						log.Info($"Auto create fragments: {destructible.m_autoCreateFragments}");
+
+						log.Info($"Spawn when damaged: {(destructible.m_spawnWhenDamaged != null ? destructible.m_spawnWhenDamaged.name : "None")}");
+						log.Info($"Spawn when destroyed: {(destructible.m_spawnWhenDestroyed != null ? destructible.m_spawnWhenDestroyed.name : "None")}");
+
+						if (destructible.m_spawnWhenDestroyed != null)
+						{
+							GameObject spawnedPrefab = destructible.m_spawnWhenDestroyed;
+
+							log.Info($"  Spawned prefab has ItemDrop: {spawnedPrefab.GetComponent<ItemDrop>() != null}");
+							log.Info($"  Spawned prefab has Destructible: {spawnedPrefab.GetComponent<Destructible>() != null}");
+							log.Info($"  Spawned prefab has DropOnDestroyed: {spawnedPrefab.GetComponent<DropOnDestroyed>() != null}");
+							log.Info($"  Spawned prefab has MineRock: {spawnedPrefab.GetComponent<MineRock>() != null}");
+							log.Info($"  Spawned prefab has MineRock5: {spawnedPrefab.GetComponent<MineRock5>() != null}");
+							log.Info($"  Spawned prefab has Character: {spawnedPrefab.GetComponent<Character>() != null}");
+							log.Info($"  Spawned prefab has Pickable: {spawnedPrefab.GetComponent<Pickable>() != null}");
+							log.Info($"  Spawned prefab has Container: {spawnedPrefab.GetComponent<Container>() != null}");
+						}
+					}
+
+					if (dropOnDestroyed != null)
+					{
+						log.Info("--- DropOnDestroyed ---");
+
+						LogDropTable(dropOnDestroyed.m_dropWhenDestroyed, "Destruction drops");
+					}
+
+					log.Info($"=== DESTRUCTIBLE END: {prefab.name} ===");
+				}
+				catch (Exception ex)
+				{
+					errorCount++;
+					log.Error($"Failed to scan destructible prefab {prefab.name}: {ex}");
+				}
+			}
+
+			log.Info($"Unique registered prefabs: {prefabs.Count}");
+			log.Info($"Unique destructible or drop prefabs: {prefabCount}");
+			log.Info($"Destructible prefabs: {destructibleCount}");
+			log.Info($"DropOnDestroyed prefabs: {dropOnDestroyedCount}");
+			log.Info($"Prefabs with both components: {combinedCount}");
+			log.Info($"Destructible scan errors: {errorCount}");
+
+			log.Info("=== DESTRUCTIBLE SCANNER END ===", footer: true);
 		}
 
 		// =======================================================================
