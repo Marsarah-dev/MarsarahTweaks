@@ -224,6 +224,7 @@ namespace MarsarahTweaks.Patches.Features
 					"The Queen", new List<string> 
 					{
 						"Piece_grausten*",
+						"piece_grausten*",
 						"Ashlands*",
 						"piece_blackwood_bench*",
 					} 
@@ -246,6 +247,8 @@ namespace MarsarahTweaks.Patches.Features
 						"rug_moose",
 						"rug_seal",
 						"piece_icecube",
+						"Morkhalla_ChestAncient",
+						"Morkhalla_Stonepile",
 
 						// Crafting stations and extensions
 						"blackforge_ext5_apron",
@@ -382,7 +385,8 @@ namespace MarsarahTweaks.Patches.Features
 				{ "The Elder", new List<string> 
 					{
 						"Pickable_Turnip",
-						"Pickable_SeedTurnip"
+						"Pickable_SeedTurnip",
+						"Pickable_BogIronOre", // MC: What is this?
 					} 
 				},
 				{ "Bonemass", new List<string> 
@@ -435,7 +439,10 @@ namespace MarsarahTweaks.Patches.Features
 						"Pickable_MoltenCoreStand",
 						"Pickable_SulfurRock",
 						"Pickable_VoltureEgg",
-						"Pickable_Pot_Shard"
+						"Pickable_Pot_Shard",
+						"Pickable_Swordpiece1",
+						"Pickable_Swordpiece2",
+						"Pickable_Swordpiece3",
 					} 
 				},
 				{ "Fader", new List<string>
@@ -646,7 +653,9 @@ namespace MarsarahTweaks.Patches.Features
 						"Greydwarf_Shaman",
 						"Troll",
 						"Bjorn",
+						"Bjorn_sleeping",
 						"Ghost",
+						"Ghost_sleeping",
 						"TentaRoot_wild",
 						//"Skeleton",
 						"Skeleton_Poison",
@@ -676,15 +685,22 @@ namespace MarsarahTweaks.Patches.Features
 						"prop_piece_cauldron",
 						"prop_cauldron_ext3_butchertable",
 						"prop_preptable",
+						"prop_piece_workbench_ext3",
+						"prop_piece_workbench_ext4",
+						"CastleKit_brazier",
 					}
 				},
 				{
 					"The Elder", new List<string>
 					{
 						"Leech",
+						"Leech_cave",
 						"Draugr",
 						"Draugr_Ranged",
 						"Draugr_Elite",
+						"Draugr_sleeping",
+						"Draugr_Ranged_sleeping",
+						"Draugr_Elite_sleeping",
 						"Surtling",
 						"Blob",
 						"BlobElite",
@@ -703,7 +719,8 @@ namespace MarsarahTweaks.Patches.Features
 						"SwampTree1_log",
 						"Spawner_DraugrPile",
 						"GuckSack",
-						"GuckSack_small"
+						"GuckSack_small",
+						"mudpile_old", // MC: what is this?
 					}
 				},
 				{
@@ -753,7 +770,8 @@ namespace MarsarahTweaks.Patches.Features
 						"Pickable_Flax",
 						"Pickable_Flax_Wild",
 						"goblin_totempole",
-						"prop_itemstand_TrophyGoblinShaman"
+						"prop_itemstand_TrophyGoblinShaman",
+						"goblin_trashpile"
 					}
 				},
 				{
@@ -761,6 +779,9 @@ namespace MarsarahTweaks.Patches.Features
 					{
 						"Dverger",
 						"DvergerMage",
+						"DvergerMageFire",
+						"DvergerMageIce",
+						"DvergerMageSupport",
 						"Tick",
 						"Seeker",
 						"SeekerBrute",
@@ -801,7 +822,9 @@ namespace MarsarahTweaks.Patches.Features
 						"Charred_Archer_Fader",
 						"Charred_Melee",
 						"Charred_Melee_Fader",
+						"Charred_Melee_Dyrnwyn",
 						"Charred_Twitcher",
+						"Charred_Twitcher_Summoned",
 						"Charred_Mage",
 						"Morgen",
 						"Morgen_NonSleeping",
@@ -959,6 +982,8 @@ namespace MarsarahTweaks.Patches.Features
 						//"Ashlands_WallBlock_1x2x2",
 						//"Ashlands_WallBlock_base",
 						"prop_cauldron_ext6_rollingpins",
+						"Spawner_CharredStone_event",
+						"veg_skull_Ashlands"
 					}
 				},
 				{
@@ -973,7 +998,7 @@ namespace MarsarahTweaks.Patches.Features
 						"ElakingLantern",
 						"ElakingMole",
 						"FallenWarrior",
-						//"Frysling", // Frozen surtling????
+						"Frysling", // Frozen surtling???? - drops frost core
 						"GoblinDeepNorth",
 						"Greydwarf_Frozen",
 						"Greydwarf_Shaman_Frozen",
