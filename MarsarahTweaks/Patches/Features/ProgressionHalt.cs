@@ -502,7 +502,8 @@ namespace MarsarahTweaks.Patches.Features
 			private static readonly Dictionary<string, float> mine5DropBackup = new Dictionary<string, float>();
 			private static readonly Dictionary<string, float> destroyedDropBackup = new Dictionary<string, float>();
 			private static readonly Dictionary<string, GameObject> destructibleDropBackup = new Dictionary<string, GameObject>();
-			private static readonly Dictionary<string, DropTable> treeLogDropBackup = new Dictionary<string, DropTable>();
+			//private static readonly Dictionary<string, DropTable> treeLogDropBackup = new Dictionary<string, DropTable>();
+			private static readonly Dictionary<string, float> treeLogDropBackup = new Dictionary<string, float>();
 			private static readonly Dictionary<string, float> treeBaseDropBackup = new Dictionary<string, float>();
 
 			// Prefab dictionary
@@ -856,6 +857,27 @@ namespace MarsarahTweaks.Patches.Features
 						"IceShore_frac",
 						"ShimmeringSand_rock_frac",
 						"StumpHut_frac",
+						// Trees
+						"FirTree_big",
+						"SnowFirTree",
+						"SnowFirTree 2",
+						"Pinetree_Snow",
+						"Pinetree_Snow_dead",
+						// Stumps
+						"FirTree_Big_plantable_Stub",
+						"FirTree_Snow_Stub",
+						"Pinetree_Snow_Stub",
+						// Half logs
+						"FirTree_big_log_half",
+						"FirTree_Snow_log_half",
+						"PineTree_Snow_log_half",
+						"PineTree_Snow_log_XL_half",
+						"PineTree_Snow_log_half_frost_troll",
+						// Small trees and tree remnants
+						"SnowFirTree_small",
+						"StumpLog",
+						"stubbe_deepnorth",
+						"StumpHole",
 					}
 				}
 			};
@@ -1305,7 +1327,7 @@ namespace MarsarahTweaks.Patches.Features
 				return false;
 			}
 
-			private static bool HaltDropsTreeLog(GameObject prefab)
+			/*private static bool HaltDropsTreeLog(GameObject prefab)
 			{
 				TreeLog prefabComponent = prefab.GetComponent<TreeLog>();
 				if (prefabComponent != null)
@@ -1317,6 +1339,23 @@ namespace MarsarahTweaks.Patches.Features
 						treeLogDropBackup[prefabName] = prefabComponent.m_dropWhenDestroyed;
 					}
 					prefabComponent.m_dropWhenDestroyed = null;
+					return true;
+				}
+				return false;
+			}*/
+			private static bool HaltDropsTreeLog(GameObject prefab)
+			{
+				TreeLog prefabComponent = prefab.GetComponent<TreeLog>();
+				if (prefabComponent != null && prefabComponent.m_dropWhenDestroyed != null)
+				{
+					string prefabName = prefab.name;
+					if (!treeLogDropBackup.ContainsKey(prefabName))
+					{
+						log.Info($"Backing up {prefabName}");
+						treeLogDropBackup[prefabName] = prefabComponent.m_dropWhenDestroyed.m_dropChance;
+					}
+
+					prefabComponent.m_dropWhenDestroyed.m_dropChance = 0f;
 					return true;
 				}
 				return false;
@@ -1494,7 +1533,7 @@ namespace MarsarahTweaks.Patches.Features
 				return false;
 			}
 
-			private static bool RestoreDropsTreeLog(GameObject prefab)
+			/*private static bool RestoreDropsTreeLog(GameObject prefab)
 			{
 				TreeLog prefabComponent = prefab.GetComponent<TreeLog>();
 				if (prefabComponent != null)
@@ -1504,6 +1543,24 @@ namespace MarsarahTweaks.Patches.Features
 					{
 						log.Info($"Restoring backup for {prefabName}");
 						prefabComponent.m_dropWhenDestroyed = originalDrop;
+
+						treeLogDropBackup.Remove(prefabName);
+						return true;
+					}
+				}
+				return false;
+			}*/
+
+			private static bool RestoreDropsTreeLog(GameObject prefab)
+			{
+				TreeLog prefabComponent = prefab.GetComponent<TreeLog>();
+				if (prefabComponent != null && prefabComponent.m_dropWhenDestroyed != null)
+				{
+					string prefabName = prefab.name;
+					if (treeLogDropBackup.TryGetValue(prefabName, out float originalChance))
+					{
+						log.Info($"Restoring backup for {prefabName}");
+						prefabComponent.m_dropWhenDestroyed.m_dropChance = originalChance;
 
 						treeLogDropBackup.Remove(prefabName);
 						return true;

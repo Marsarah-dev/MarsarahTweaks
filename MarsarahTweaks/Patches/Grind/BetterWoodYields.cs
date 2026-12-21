@@ -37,8 +37,7 @@ namespace MarsarahTweaks.Patches.Grind
 			{ "PineTree_Snow_log_half_frost_troll", "Frostwood" }
 		};
 
-		// Original weights are stored by DropTable reference so they remain
-		// accessible even when Progression Halt temporarily removes a drop table.
+		// Original weights are stored by DropTable reference independently of Progression Halt.
 		private static readonly Dictionary<DropTable, (string prefabName, int woodIndex, int specialtyIndex, float woodWeight, float specialtyWeight)> originalDropWeights = new Dictionary<DropTable, (string prefabName, int woodIndex, int specialtyIndex, float woodWeight, float specialtyWeight)>();
 
 		private static ZNetScene cachedScene;
@@ -79,7 +78,7 @@ namespace MarsarahTweaks.Patches.Grind
 
 				DropTable dropTable = treeLog.m_dropWhenDestroyed;
 
-				// Do not recreate drop tables disabled by Progression Halt
+				// Skip missing or invalid drop tables
 				if (dropTable == null || dropTable.m_drops == null) continue;
 
 				// The same DropTable may be shared by multiple prefabs

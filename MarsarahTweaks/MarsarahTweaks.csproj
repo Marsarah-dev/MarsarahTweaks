@@ -147,7 +147,7 @@
     <Compile Include="Patches\Features\OtherChanges.cs" />
     <Compile Include="Patches\QOL\PavingChanges.cs" />
     <Compile Include="Patches\QOL\PermanentLightsChanges.cs" />
-    <Compile Include="Patches\PrefabHitLogger.cs" />
+    <Compile Include="Debugging\PrefabHitLogger.cs" />
     <Compile Include="Patches\Features\ProgressionHalt.cs" />
     <Compile Include="Patches\Balance\StatusEffectChanges.cs" />
     <Compile Include="Patches\QOL\PlayerLogoutAnnounce.cs" />

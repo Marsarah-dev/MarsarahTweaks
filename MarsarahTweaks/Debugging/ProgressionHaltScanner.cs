@@ -16,6 +16,7 @@ namespace MarsarahTweaks.Debugging
 		private const bool ScanPickablesEnabled = false;
 		private const bool ScanPickableItemsEnabled = false;
 		private const bool ScanMiningResourcesEnabled = false;
+		private const bool ScanTreesAndLogsEnabled = false;
 
 		[HarmonyPatch(typeof(ZNetScene), "Awake")]
 		private static class ZNetScene_Awake_Patch
@@ -37,6 +38,9 @@ namespace MarsarahTweaks.Debugging
 
 					if (ScanMiningResourcesEnabled)
 						ScanMiningResources(__instance);
+
+					if (ScanTreesAndLogsEnabled)
+						ScanTreesAndLogs(__instance);
 				}
 				catch (Exception ex)
 				{
@@ -343,6 +347,89 @@ namespace MarsarahTweaks.Debugging
 			log.Info($"Mining resource scan errors: {errorCount}");
 
 			log.Info("=== MINING RESOURCE SCANNER END ===", footer: true);
+		}
+
+		// =======================================================================
+		// Trees and Logs
+		// =======================================================================
+
+		private static void ScanTreesAndLogs(ZNetScene instance)
+		{
+			log.Info("=== TREE AND LOG SCANNER START ===", header: true);
+			log.Info($"Automatic Progression Halt: {ConfigManager.AutomaticProgressionHaltEnabled.Value}");
+
+			int treeBaseCount = 0;
+			int treeLogCount = 0;
+			int errorCount = 0;
+
+			HashSet<GameObject> prefabs = CollectPrefabs(instance);
+
+			foreach (GameObject prefab in prefabs.OrderBy(x => x.name, StringComparer.Ordinal))
+			{
+				TreeBase treeBase = prefab.GetComponent<TreeBase>();
+				TreeLog treeLog = prefab.GetComponent<TreeLog>();
+
+				if (treeBase != null)
+				{
+					treeBaseCount++;
+
+					try
+					{
+						log.Info($"=== TREEBASE BEGIN: {prefab.name} ===");
+
+						log.Info($"Health: {treeBase.m_health}");
+						log.Info($"Minimum tool tier: {treeBase.m_minToolTier}");
+						log.Info($"Tree stat type: {treeBase.m_treeStatType}");
+
+						log.Info($"Log prefab: {(treeBase.m_logPrefab != null ? treeBase.m_logPrefab.name : "None")}");
+						log.Info($"Stump prefab: {(treeBase.m_stubPrefab != null ? treeBase.m_stubPrefab.name : "None")}");
+						log.Info($"Spawn on damage: {(treeBase.m_spawnOnDamage != null ? treeBase.m_spawnOnDamage.name : "None")}");
+
+						LogDropTable(treeBase.m_dropWhenDestroyed, "Tree destruction drops");
+
+						log.Info($"=== TREEBASE END: {prefab.name} ===");
+					}
+					catch (Exception ex)
+					{
+						errorCount++;
+						log.Error($"Failed to scan TreeBase {prefab.name}: {ex}");
+					}
+				}
+
+				if (treeLog != null)
+				{
+					treeLogCount++;
+
+					try
+					{
+						log.Info($"=== TREELOG BEGIN: {prefab.name} ===");
+
+						log.Info($"Health: {treeLog.m_health}");
+						log.Info($"Minimum tool tier: {treeLog.m_minToolTier}");
+
+						log.Info($"Sub-log prefab: {(treeLog.m_subLogPrefab != null ? treeLog.m_subLogPrefab.name : "None")}");
+						log.Info($"Sub-log spawn points: {treeLog.m_subLogPoints?.Length ?? 0}");
+						log.Info($"Use sub-log point rotation: {treeLog.m_useSubLogPointRotation}");
+
+						LogDropTable(treeLog.m_dropWhenDestroyed, "Log destruction drops");
+
+						log.Info($"=== TREELOG END: {prefab.name} ===");
+					}
+					catch (Exception ex)
+					{
+						errorCount++;
+						log.Error($"Failed to scan TreeLog {prefab.name}: {ex}");
+					}
+				}
+			}
+
+			log.Info($"Unique registered prefabs: {prefabs.Count}");
+			log.Info($"TreeBase prefabs: {treeBaseCount}");
+			log.Info($"TreeLog prefabs: {treeLogCount}");
+			log.Info($"Total tree and log components: {treeBaseCount + treeLogCount}");
+			log.Info($"Tree and log scan errors: {errorCount}");
+
+			log.Info("=== TREE AND LOG SCANNER END ===", footer: true);
 		}
 
 		// =======================================================================
