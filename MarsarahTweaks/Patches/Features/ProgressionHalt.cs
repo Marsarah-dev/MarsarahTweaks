@@ -846,6 +846,16 @@ namespace MarsarahTweaks.Patches.Features
 						"Seal",
 						"Seal_Pup",
 						"Skeleton_DeepNorth",
+						// Mining resources
+						"goldvein_frac",
+						"TrollFrost_Frac",
+						"TrollFrost_Frac_arm",
+						"TrollFrost_Frac_legs",
+						"IcePond_rock_frac",
+						"IceShore",
+						"IceShore_frac",
+						"ShimmeringSand_rock_frac",
+						"StumpHut_frac",
 					}
 				}
 			};

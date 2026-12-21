@@ -15,6 +15,7 @@ namespace MarsarahTweaks.Debugging
 		private const bool ScanCreatureDropsEnabled = false;
 		private const bool ScanPickablesEnabled = false;
 		private const bool ScanPickableItemsEnabled = false;
+		private const bool ScanMiningResourcesEnabled = false;
 
 		[HarmonyPatch(typeof(ZNetScene), "Awake")]
 		private static class ZNetScene_Awake_Patch
@@ -33,6 +34,9 @@ namespace MarsarahTweaks.Debugging
 
 					if (ScanPickableItemsEnabled)
 						ScanPickableItems(__instance);
+
+					if (ScanMiningResourcesEnabled)
+						ScanMiningResources(__instance);
 				}
 				catch (Exception ex)
 				{
@@ -261,6 +265,84 @@ namespace MarsarahTweaks.Debugging
 			log.Info($"PickableItem scan errors: {errorCount}");
 
 			log.Info("=== PICKABLE ITEM SCANNER END ===", footer: true);
+		}
+
+		// =======================================================================
+		// Mining Resources
+		// =======================================================================
+
+		private static void ScanMiningResources(ZNetScene instance)
+		{
+			log.Info("=== MINING RESOURCE SCANNER START ===", header: true);
+			log.Info($"Automatic Progression Halt: {ConfigManager.AutomaticProgressionHaltEnabled.Value}");
+
+			int mineRockCount = 0;
+			int mineRock5Count = 0;
+			int errorCount = 0;
+
+			HashSet<GameObject> prefabs = CollectPrefabs(instance);
+
+			foreach (GameObject prefab in prefabs.OrderBy(x => x.name, StringComparer.Ordinal))
+			{
+				MineRock mineRock = prefab.GetComponent<MineRock>();
+				MineRock5 mineRock5 = prefab.GetComponent<MineRock5>();
+
+				if (mineRock != null)
+				{
+					mineRockCount++;
+
+					try
+					{
+						log.Info($"=== MINEROCK BEGIN: {prefab.name} ===");
+
+						log.Info($"Name token: {mineRock.m_name}");
+						log.Info($"Health: {mineRock.m_health}");
+						log.Info($"Minimum tool tier: {mineRock.m_minToolTier}");
+						log.Info($"Remove when destroyed: {mineRock.m_removeWhenDestroyed}");
+
+						LogDropTable(mineRock.m_dropItems, "Mining drops");
+
+						log.Info($"=== MINEROCK END: {prefab.name} ===");
+					}
+					catch (Exception ex)
+					{
+						errorCount++;
+						log.Error($"Failed to scan MineRock {prefab.name}: {ex}");
+					}
+				}
+
+				if (mineRock5 != null)
+				{
+					mineRock5Count++;
+
+					try
+					{
+						log.Info($"=== MINEROCK5 BEGIN: {prefab.name} ===");
+
+						log.Info($"Name token: {mineRock5.m_name}");
+						log.Info($"Health: {mineRock5.m_health}");
+						log.Info($"Minimum tool tier: {mineRock5.m_minToolTier}");
+						log.Info($"Support check: {mineRock5.m_supportCheck}");
+
+						LogDropTable(mineRock5.m_dropItems, "Mining drops");
+
+						log.Info($"=== MINEROCK5 END: {prefab.name} ===");
+					}
+					catch (Exception ex)
+					{
+						errorCount++;
+						log.Error($"Failed to scan MineRock5 {prefab.name}: {ex}");
+					}
+				}
+			}
+
+			log.Info($"Unique registered prefabs: {prefabs.Count}");
+			log.Info($"MineRock prefabs: {mineRockCount}");
+			log.Info($"MineRock5 prefabs: {mineRock5Count}");
+			log.Info($"Total mining components: {mineRockCount + mineRock5Count}");
+			log.Info($"Mining resource scan errors: {errorCount}");
+
+			log.Info("=== MINING RESOURCE SCANNER END ===", footer: true);
 		}
 
 		// =======================================================================
