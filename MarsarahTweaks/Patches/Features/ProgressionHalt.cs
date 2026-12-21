@@ -80,12 +80,15 @@ namespace MarsarahTweaks.Patches.Features
 			{
 				{ 
 					"Eikthyr", new List<string> 
-					{ 
-						"piece_chair", 
-						"piece_chair02", 
-						"piece_table", 
-						"wood_pole_log",
-						"wood_wall_log", // wood_pole_log_4 and wood_wall_log_4x0.5 should be taken care of
+					{
+						"piece_chair",
+						"piece_chair02",
+						"piece_chair03",
+						"piece_table",
+						"piece_table_oak",
+						"piece_table_round",
+						"wood_pole_log*",
+						"wood_wall_log*", // wood_pole_log_4 and wood_wall_log_4x0.5 should be taken care of
 						//"TreasureChest_blackforest",
 						//"TreasureChest_forestcrypt",
 						//"TreasureChest_trollcave"
@@ -93,9 +96,9 @@ namespace MarsarahTweaks.Patches.Features
 				}, 
 				{ 
 					"The Elder", new List<string> 
-					{ 
-						"iron", 
-						"dungeon_sunkencrypt_irongate",
+					{
+						"iron*",
+						"dungeon_sunkencrypt_irongate*",
 						//"TreasureChest_swamp",
 						//"TreasureChest_sunkencrypt"
 					} 
@@ -116,25 +119,56 @@ namespace MarsarahTweaks.Patches.Features
 				},
 				{ 
 					"Yagluth", new List<string> 
-					{ 
-						"blackmarble", 
-						"piece_dvergr", 
-						"dvergrprops", 
-						"dvergrtown", 
-						"dverger_guardstone",
+					{
+						"blackmarble*",
+						"piece_dvergr*",
+						"dvergrprops*",
+						"dvergrtown*",
+						"dverger_guardstone*",
 						//"TreasureChest_dvergrtower",
 						//"TreasureChest_dvergrtown"
 					} 
 				},
 				{ 
 					"The Queen", new List<string> 
-					{ 
-						"Piece_grausten", 
-						"Ashlands", 
-						"piece_blackwood_bench",
+					{
+						"Piece_grausten*",
+						"Ashlands*",
+						"piece_blackwood_bench*",
 						//"TreasureChest_charredfortress",
 						//"TreasureChest_ashland_stone"
 					} 
+				},
+				{ "Fader", new List<string>
+					{
+						// Architecture
+						"stave_*",
+						"scale_*",
+						"piece_drawbridge",
+
+						// Furniture, lighting and decoration
+						"piece_bench_runed",
+						"piece_chair_runed",
+						"piece_chest_warderobe",
+						"piece_hoodedlantern",
+						"piece_moose_throne",
+						"piece_table_runed",
+						"piece_table_runed_small",
+						"rug_moose",
+						"rug_seal",
+						"piece_icecube",
+
+						// Crafting stations and extensions
+						"blackforge_ext5_apron",
+						"cauldron_ext7_smoker",
+						"piece_magetable_ext4",
+						"piece_FrostFoundry",
+						"piece_FrostKiln",
+
+						// Resource stacks
+						"bar_gold_stack",
+						"wood_frost_stack"
+					}
 				}
 			};
 
@@ -147,6 +181,8 @@ namespace MarsarahTweaks.Patches.Features
 						return true;
 					}
 
+					string prefabName = Utils.GetPrefabName(__instance.gameObject);
+
 					foreach (var bossEntry in pieceResourceRestrictions)
 					{
 						string bossName = bossEntry.Key;
@@ -158,9 +194,11 @@ namespace MarsarahTweaks.Patches.Features
 						{
 							foreach (var piece in restrictedPieces)
 							{
-								if (__instance.name.StartsWith(piece))
+								bool matches = piece.EndsWith("*") ? prefabName.StartsWith(piece.Substring(0, piece.Length - 1), StringComparison.Ordinal) : prefabName == piece;
+
+								if (matches)
 								{
-									log.Info($"Prevented Piece piece drop for {__instance.name} because {bossName} has not been defeated.");
+									log.Info($"Prevented Piece resource drop for {__instance.name} because {bossName} has not been defeated.");
 									return false; // Prevent dropping
 								}
 							}

@@ -18,6 +18,7 @@ namespace MarsarahTweaks.Debugging
 		private const bool ScanMiningResourcesEnabled = false;
 		private const bool ScanTreesAndLogsEnabled = false;
 		private const bool ScanContainersEnabled = false;
+		private const bool ScanConstructionPiecesEnabled = false;
 
 		[HarmonyPatch(typeof(ZNetScene), "Awake")]
 		private static class ZNetScene_Awake_Patch
@@ -45,6 +46,9 @@ namespace MarsarahTweaks.Debugging
 
 					if (ScanContainersEnabled)
 						ScanContainers(__instance);
+
+					if (ScanConstructionPiecesEnabled)
+						ScanConstructionPieces(__instance);
 				}
 				catch (Exception ex)
 				{
@@ -493,6 +497,97 @@ namespace MarsarahTweaks.Debugging
 			log.Info($"Container scan errors: {errorCount}");
 
 			log.Info("=== CONTAINER SCANNER END ===", footer: true);
+		}
+
+		// =======================================================================
+		// Construction pieces
+		// =======================================================================
+
+		private static void ScanConstructionPieces(ZNetScene instance)
+		{
+			log.Info("=== CONSTRUCTION PIECE SCANNER START ===", header: true);
+			log.Info($"Automatic Progression Halt: {ConfigManager.AutomaticProgressionHaltEnabled.Value}");
+
+			int pieceCount = 0;
+			int recoverablePieceCount = 0;
+			int errorCount = 0;
+
+			HashSet<GameObject> prefabs = CollectPrefabs(instance);
+
+			foreach (GameObject prefab in prefabs.OrderBy(x => x.name, StringComparer.Ordinal))
+			{
+				Piece piece = prefab.GetComponent<Piece>();
+
+				if (piece == null) continue;
+
+				pieceCount++;
+
+				try
+				{
+					log.Info($"=== PIECE BEGIN: {prefab.name} ===");
+
+					log.Info($"Name token: {piece.m_name}");
+					log.Info($"Category: {piece.m_category}");
+					log.Info($"Usage: {piece.m_usage}");
+					log.Info($"Enabled: {piece.m_enabled}");
+					log.Info($"Can be removed: {piece.m_canBeRemoved}");
+					log.Info($"Only in biome: {piece.m_onlyInBiome}");
+
+					log.Info($"Has WearNTear component: {prefab.GetComponent<WearNTear>() != null}");
+					log.Info($"Has Destructible component: {prefab.GetComponent<Destructible>() != null}");
+					log.Info($"Has DropOnDestroyed component: {prefab.GetComponent<DropOnDestroyed>() != null}");
+					log.Info($"Has Container component: {prefab.GetComponent<Container>() != null}");
+
+					log.Info($"Destroyed loot prefab: {(piece.m_destroyedLootPrefab != null ? piece.m_destroyedLootPrefab.name : "None")}");
+
+					bool hasRecoverableResources = false;
+
+					if (piece.m_resources == null || piece.m_resources.Length == 0)
+					{
+						log.Info("Resources: Empty");
+					}
+					else
+					{
+						log.Info($"Resources: {piece.m_resources.Length} entries");
+
+						foreach (Piece.Requirement requirement in piece.m_resources)
+						{
+							if (requirement == null || requirement.m_resItem == null)
+							{
+								log.Warn("Invalid resource requirement.");
+								continue;
+							}
+
+							int naturalRecovery = requirement.m_recover && requirement.m_amount > 0
+								? Mathf.Max(1, requirement.m_amount / 3)
+								: 0;
+
+							if (naturalRecovery > 0)
+								hasRecoverableResources = true;
+
+							log.Info($"  Item: {requirement.m_resItem.name} | Amount: {requirement.m_amount} | Recoverable: {requirement.m_recover} | Natural recovery: {naturalRecovery}");
+						}
+					}
+
+					if (hasRecoverableResources)
+						recoverablePieceCount++;
+
+					log.Info($"Has recoverable resources: {hasRecoverableResources}");
+					log.Info($"=== PIECE END: {prefab.name} ===");
+				}
+				catch (Exception ex)
+				{
+					errorCount++;
+					log.Error($"Failed to scan Piece {prefab.name}: {ex}");
+				}
+			}
+
+			log.Info($"Unique registered prefabs: {prefabs.Count}");
+			log.Info($"Construction piece prefabs: {pieceCount}");
+			log.Info($"Pieces with recoverable resources: {recoverablePieceCount}");
+			log.Info($"Construction piece scan errors: {errorCount}");
+
+			log.Info("=== CONSTRUCTION PIECE SCANNER END ===", footer: true);
 		}
 
 		// =======================================================================
