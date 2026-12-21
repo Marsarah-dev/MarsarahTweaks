@@ -456,7 +456,7 @@ namespace MarsarahTweaks.Patches.Features
 						"Pickable_Oat",
 						"Pickable_Poteitr",
 						"Pickable_Snowball",
-						"Pickable_Forestlantern", // MC: What is this?
+						//"Pickable_Forestlantern", // MC: is this the lantern from the lantern alt biome?
 						"Pickable_FrostCoreHanger",
 						"Pickable_GlowWorm",
 						"Morkhalla_Eye1",
@@ -1059,9 +1059,9 @@ namespace MarsarahTweaks.Patches.Features
 						"prop_chest_warderobe",
 						"prop_piece_bench_runed",
 						"PropFeastDeepNorth",
-						// Lanterns
-						"Pickable_Forestlantern",
-						"deepnorth_lantern_standing",
+						// Lanterns (alt biome?)
+						//"Pickable_Forestlantern",
+						//"deepnorth_lantern_standing",
 						// Elaking destructibles
 						"elaking_trashpile",
 						"Spawner_Hole",
