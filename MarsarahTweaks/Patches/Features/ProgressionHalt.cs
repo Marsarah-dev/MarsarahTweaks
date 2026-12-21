@@ -187,9 +187,7 @@ namespace MarsarahTweaks.Patches.Features
 						"piece_table_round",
 						"wood_pole_log*",
 						"wood_wall_log*", // wood_pole_log_4 and wood_wall_log_4x0.5 should be taken care of
-						//"TreasureChest_blackforest",
-						//"TreasureChest_forestcrypt",
-						//"TreasureChest_trollcave"
+						"piece_chest_barrel",
 					}
 				}, 
 				{ 
@@ -197,23 +195,19 @@ namespace MarsarahTweaks.Patches.Features
 					{
 						"iron*",
 						"dungeon_sunkencrypt_irongate*",
-						//"TreasureChest_swamp",
-						//"TreasureChest_sunkencrypt"
 					} 
 				},
 				{ 
 					"Bonemass", new List<string> 
-					{ 
-						//"TreasureChest_mountains", 
-						//"TreasureChest_mountaincave" 
+					{
+						// Nothing
 					} 
 				},
 				{ 
 					"Moder", new List<string> 
 					{
-						"darkwood_roof"
-						//"TreasureChest_heath", 
-						//"TreasureChest_plains_stone" 
+						"darkwood_roof*",
+						"darkwood_gate",
 					} 
 				},
 				{ 
@@ -224,8 +218,6 @@ namespace MarsarahTweaks.Patches.Features
 						"dvergrprops*",
 						"dvergrtown*",
 						"dverger_guardstone*",
-						//"TreasureChest_dvergrtower",
-						//"TreasureChest_dvergrtown"
 					} 
 				},
 				{ 
@@ -234,8 +226,6 @@ namespace MarsarahTweaks.Patches.Features
 						"Piece_grausten*",
 						"Ashlands*",
 						"piece_blackwood_bench*",
-						//"TreasureChest_charredfortress",
-						//"TreasureChest_ashland_stone"
 					} 
 				},
 				{ "Fader", new List<string>
@@ -562,10 +552,10 @@ namespace MarsarahTweaks.Patches.Features
 						__result = false;
 						return false;
 					}
-					else
+					/*else
 					{
 						log.Info($"Did not halt {pickableName} for boss {bossName}");
-					}
+					}*/
 				}
 
 				return true; // Allow original method
@@ -682,7 +672,10 @@ namespace MarsarahTweaks.Patches.Features
 						"shipwreck_karve_sternpost",
 						"EvilHeart_Forest", // Not normally encountered
 						"EvilHeart_Swamp",  // Not normally encountered
-						"prop_piece_brazierfloor01"
+						"prop_piece_brazierfloor01",
+						"prop_piece_cauldron",
+						"prop_cauldron_ext3_butchertable",
+						"prop_preptable",
 					}
 				},
 				{
@@ -965,6 +958,7 @@ namespace MarsarahTweaks.Patches.Features
 						//"Ashlands_Wall_2x2_top",
 						//"Ashlands_WallBlock_1x2x2",
 						//"Ashlands_WallBlock_base",
+						"prop_cauldron_ext6_rollingpins",
 					}
 				},
 				{
