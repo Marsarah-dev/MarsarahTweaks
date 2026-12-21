@@ -309,6 +309,26 @@ namespace MarsarahTweaks.Patches.Features
 						"Pickable_VoltureEgg",
 						"Pickable_Pot_Shard"
 					} 
+				},
+				{ "Fader", new List<string>
+					{
+						"LingonberryBush",
+						"Pickable_Branch_Snow",
+						"Pickable_Kale",
+						"Pickable_SeedKale",
+						"Pickable_Oat",
+						"Pickable_Poteitr",
+						"Pickable_Snowball",
+						"Pickable_Forestlantern", // MC: What is this?
+						"Pickable_FrostCoreHanger",
+						"Morkhalla_Eye1",
+						"Morkhalla_Eye2",
+						"Morkhalla_Eye3",
+						"Morkhalla_Eye4",
+						"Morkhalla_Eye5_gemstone", // Ashlands gem
+						"Morkhalla_Eye6_gemstone", // Ashlands gem
+						"Morkhalla_Eye7_gemstone"  // Ashlands gem
+					}
 				}
 			};
 
@@ -418,12 +438,13 @@ namespace MarsarahTweaks.Patches.Features
 		{
 			private static readonly Dictionary<string, List<string>> pickableItemResourceRestrictions = new Dictionary<string, List<string>>()
 			{
-				{ "Eikthyr", new List<string> {	"Pickable_ForestCryptRandom" } },
+				{ "Eikthyr", new List<string> { "Pickable_ForestCryptRandom" } },
 				{ "The Elder", new List<string> { "Pickable_SunkenCryptRandom" } },
-				{ "Bonemass", new List<string> { "Pickable_MountainCaveRandom"	} }
+				{ "Bonemass", new List<string> { "Pickable_MountainCaveRandom" } },
+				{ "Fader", new List<string> { "Pickable_MorkHallaTreasure" } }
 			};
 
-			static bool Prefix(Pickable __instance, Humanoid character, ref bool __result)
+			static bool Prefix(PickableItem __instance, Humanoid character, ref bool __result) // MC: Test this (was Pickable type in paramater)
 			{
 				if (!ConfigManager.AutomaticProgressionHaltEnabled.Value) return true;
 
@@ -808,11 +829,12 @@ namespace MarsarahTweaks.Patches.Features
 						"Barka",
 						"BlobMork",
 						"BlobMorkMini",
+						"BlobMorkBig", // Hexahedric Pulp
 						"DvergerDeepNorth",
 						"Elaking",
 						"ElakingLantern",
 						"ElakingMole",
-						"FallenWarrior", // Check this
+						"FallenWarrior",
 						//"Frysling", // Frozen surtling????
 						"GoblinDeepNorth",
 						"Greydwarf_Frozen",
@@ -1172,6 +1194,7 @@ namespace MarsarahTweaks.Patches.Features
 						if (handler.Value(prefab))
 						{
 							//log.Info($"Halted drop for {prefab.name} as component {handler.Key}");
+							log.Info($"Halted drops for {prefab.name} via {handler.Key.Name}");
 							modified = true; // Mark that at least one modification was made
 						}
 					}

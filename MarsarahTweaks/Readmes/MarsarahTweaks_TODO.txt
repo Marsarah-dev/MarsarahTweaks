@@ -23,6 +23,7 @@ E. Test
 F. In Progress
 ------------------------------
 * Add/verify Progression Halt for Deep North.
+* Also check potential Elder summon possibility without defeating Eikthyr (ancient seeds are not halted).
 * Add Boss Halt - make it so only server admins can summon a boss.
 
 ============================================================

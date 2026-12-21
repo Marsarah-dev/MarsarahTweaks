@@ -13,6 +13,8 @@ namespace MarsarahTweaks.Debugging
 		private static readonly LogManager log = new LogManager("Progression Halt Scanner", LogManager.LogLevel.Info);
 
 		private const bool ScanCreatureDropsEnabled = false;
+		private const bool ScanPickablesEnabled = false;
+		private const bool ScanPickableItemsEnabled = false;
 
 		[HarmonyPatch(typeof(ZNetScene), "Awake")]
 		private static class ZNetScene_Awake_Patch
@@ -25,6 +27,12 @@ namespace MarsarahTweaks.Debugging
 				{
 					if (ScanCreatureDropsEnabled)
 						ScanCreatureDrops(__instance);
+
+					if (ScanPickablesEnabled)
+						ScanPickables(__instance);
+
+					if (ScanPickableItemsEnabled)
+						ScanPickableItems(__instance);
 				}
 				catch (Exception ex)
 				{
@@ -126,6 +134,179 @@ namespace MarsarahTweaks.Debugging
 			log.Info($"Creature scan errors: {errorCount}");
 
 			log.Info("=== CREATURE DROP SCANNER END ===", footer: true);
+		}
+
+
+		// =======================================================================
+		// Pickables
+		// =======================================================================
+
+		private static void ScanPickables(ZNetScene instance)
+		{
+			log.Info("=== PICKABLE SCANNER START ===", header: true);
+			log.Info($"Automatic Progression Halt: {ConfigManager.AutomaticProgressionHaltEnabled.Value}");
+
+			int pickableCount = 0;
+			int errorCount = 0;
+
+			HashSet<GameObject> prefabs = CollectPrefabs(instance);
+
+			foreach (GameObject prefab in prefabs.OrderBy(x => x.name, StringComparer.Ordinal))
+			{
+				Pickable pickable = prefab.GetComponent<Pickable>();
+				if (pickable == null) continue;
+
+				pickableCount++;
+
+				try
+				{
+					log.Info($"=== PICKABLE BEGIN: {prefab.name} ===");
+
+					string itemName = pickable.m_itemPrefab != null ? pickable.m_itemPrefab.name : "None";
+
+					log.Info($"Primary item: {itemName}");
+					log.Info($"Override name: {pickable.m_overrideName}");
+					log.Info($"Amount: {pickable.m_amount} | Min scaled amount: {pickable.m_minAmountScaled} | Don't scale: {pickable.m_dontScale}");
+					log.Info($"Respawn time: {pickable.m_respawnTimeMinutes} minutes");
+					log.Info($"Default enabled: {pickable.m_defaultEnabled} | Default picked: {pickable.m_defaultPicked}");
+					log.Info($"Harvestable: {pickable.m_harvestable} | Harvesting skill: {pickable.m_pickRaiseSkill}");
+					log.Info($"Bonus yield: {pickable.m_bonusYieldAmount} | Max level bonus chance: {pickable.m_maxLevelBonusChance:P2}");
+
+					LogDropTable(pickable.m_extraDrops, "Extra drops");
+
+					log.Info($"=== PICKABLE END: {prefab.name} ===");
+				}
+				catch (Exception ex)
+				{
+					errorCount++;
+					log.Error($"Failed to scan Pickable {prefab.name}: {ex}");
+				}
+			}
+
+			log.Info($"Unique registered prefabs: {prefabs.Count}");
+			log.Info($"Pickable prefabs: {pickableCount}");
+			log.Info($"Pickable scan errors: {errorCount}");
+
+			log.Info("=== PICKABLE SCANNER END ===", footer: true);
+		}
+
+		// =======================================================================
+		// Pickable Items
+		// =======================================================================
+
+		private static void ScanPickableItems(ZNetScene instance)
+		{
+			log.Info("=== PICKABLE ITEM SCANNER START ===", header: true);
+			log.Info($"Automatic Progression Halt: {ConfigManager.AutomaticProgressionHaltEnabled.Value}");
+
+			int pickableItemCount = 0;
+			int errorCount = 0;
+
+			HashSet<GameObject> prefabs = CollectPrefabs(instance);
+
+			foreach (GameObject prefab in prefabs.OrderBy(x => x.name, StringComparer.Ordinal))
+			{
+				PickableItem pickableItem = prefab.GetComponent<PickableItem>();
+				if (pickableItem == null) continue;
+
+				pickableItemCount++;
+
+				try
+				{
+					log.Info($"=== PICKABLE ITEM BEGIN: {prefab.name} ===");
+
+					if (pickableItem.m_itemPrefab != null)
+					{
+						log.Info($"Fixed item: {pickableItem.m_itemPrefab.name}");
+						log.Info($"Configured stack: {pickableItem.m_stack}");
+						log.Info($"Item default stack: {pickableItem.m_itemPrefab.m_itemData.m_stack}");
+					}
+					else
+					{
+						log.Info("Fixed item: None");
+					}
+
+					if (pickableItem.m_randomItemPrefabs == null || pickableItem.m_randomItemPrefabs.Length == 0)
+					{
+						log.Info("Random items: None");
+					}
+					else
+					{
+						log.Info($"Random item entries: {pickableItem.m_randomItemPrefabs.Length}");
+						log.Info($"Random selection active: {pickableItem.m_itemPrefab == null}");
+
+						foreach (PickableItem.RandomItem randomItem in pickableItem.m_randomItemPrefabs)
+						{
+							if (randomItem.m_itemPrefab == null)
+							{
+								log.Warn("Invalid random item entry.");
+								continue;
+							}
+
+							log.Info($"  Item: {randomItem.m_itemPrefab.name} | Stack min: {randomItem.m_stackMin} | Stack max: {randomItem.m_stackMax}");
+						}
+					}
+
+					log.Info($"=== PICKABLE ITEM END: {prefab.name} ===");
+				}
+				catch (Exception ex)
+				{
+					errorCount++;
+					log.Error($"Failed to scan PickableItem {prefab.name}: {ex}");
+				}
+			}
+
+			log.Info($"Unique registered prefabs: {prefabs.Count}");
+			log.Info($"PickableItem prefabs: {pickableItemCount}");
+			log.Info($"PickableItem scan errors: {errorCount}");
+
+			log.Info("=== PICKABLE ITEM SCANNER END ===", footer: true);
+		}
+
+		// =======================================================================
+		// Scanner helpers
+		// =======================================================================
+
+		private static HashSet<GameObject> CollectPrefabs(ZNetScene instance)
+		{
+			HashSet<GameObject> prefabs = new HashSet<GameObject>();
+
+			foreach (GameObject prefab in instance.m_prefabs)
+			{
+				if (prefab != null)
+					prefabs.Add(prefab);
+			}
+
+			foreach (GameObject prefab in instance.m_nonNetViewPrefabs)
+			{
+				if (prefab != null)
+					prefabs.Add(prefab);
+			}
+
+			return prefabs;
+		}
+
+		private static void LogDropTable(DropTable dropTable, string tableName)
+		{
+			if (dropTable == null || dropTable.m_drops == null || dropTable.m_drops.Count == 0)
+			{
+				log.Info($"{tableName}: Empty");
+				return;
+			}
+
+			log.Info($"{tableName}: {dropTable.m_drops.Count} entries");
+			log.Info($"  Drop min: {dropTable.m_dropMin} | Drop max: {dropTable.m_dropMax} | Table chance: {dropTable.m_dropChance:P2} | One of each: {dropTable.m_oneOfEach}");
+
+			foreach (DropTable.DropData drop in dropTable.m_drops)
+			{
+				if (drop.m_item == null)
+				{
+					log.Warn("Invalid drop table entry.");
+					continue;
+				}
+
+				log.Info($"  Item: {drop.m_item.name} | Stack min: {drop.m_stackMin} | Stack max: {drop.m_stackMax} | Weight: {drop.m_weight} | Don't scale: {drop.m_dontScale}");
+			}
 		}
 	}
 }
