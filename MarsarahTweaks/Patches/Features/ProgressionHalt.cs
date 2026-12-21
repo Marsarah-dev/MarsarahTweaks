@@ -379,9 +379,9 @@ namespace MarsarahTweaks.Patches.Features
 						"Pickable_SeedCarrot",
 						"Pickable_Thistle",
 						//"Pickable_ForestCryptRemains01", // MC these are the bones that also spawn in the meadows too
-						"Pickable_ForestCryptRemains02", 
-						"Pickable_ForestCryptRemains03", 
-						"Pickable_ForestCryptRemains04",
+						//"Pickable_ForestCryptRemains02", 
+						//"Pickable_ForestCryptRemains03", 
+						//"Pickable_ForestCryptRemains04",
 						"BlueberryBush",
 						"Pickable_Mushroom_yellow",
 						"Pickable_SurtlingCoreStand",
@@ -650,9 +650,9 @@ namespace MarsarahTweaks.Patches.Features
 				{ 
 					"Eikthyr", new List<string> 
 					{
-						//"Greydwarf",
-						//"Greydwarf_Elite",
-						//"Greydwarf_Shaman",
+						"Greydwarf",
+						"Greydwarf_Elite", // Drops Ancient Seeds - mandatory for Elder summon.
+						"Greydwarf_Shaman",
 						"Troll",
 						"Bjorn",
 						"Ghost",
@@ -678,7 +678,9 @@ namespace MarsarahTweaks.Patches.Features
 						//"shipwreck_karve_chest", // MC: this is not a DropOnDestroyed like the rest
 						"shipwreck_karve_dragonhead",
 						"shipwreck_karve_stern",
-						"shipwreck_karve_sternpost"
+						"shipwreck_karve_sternpost",
+						"EvilHeart_Forest", // Not normally encountered
+						"EvilHeart_Swamp"   // Not normally encountered
 					}
 				},
 				{
