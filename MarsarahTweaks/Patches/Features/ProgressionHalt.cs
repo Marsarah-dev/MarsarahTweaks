@@ -210,7 +210,8 @@ namespace MarsarahTweaks.Patches.Features
 				},
 				{ 
 					"Moder", new List<string> 
-					{ 
+					{
+						"darkwood_roof"
 						//"TreasureChest_heath", 
 						//"TreasureChest_plains_stone" 
 					} 
@@ -680,7 +681,8 @@ namespace MarsarahTweaks.Patches.Features
 						"shipwreck_karve_stern",
 						"shipwreck_karve_sternpost",
 						"EvilHeart_Forest", // Not normally encountered
-						"EvilHeart_Swamp"   // Not normally encountered
+						"EvilHeart_Swamp",  // Not normally encountered
+						"prop_piece_brazierfloor01"
 					}
 				},
 				{
@@ -757,7 +759,8 @@ namespace MarsarahTweaks.Patches.Features
 						"sapling_flax",
 						"Pickable_Flax",
 						"Pickable_Flax_Wild",
-						"goblin_totempole"
+						"goblin_totempole",
+						"prop_itemstand_TrophyGoblinShaman"
 					}
 				},
 				{
