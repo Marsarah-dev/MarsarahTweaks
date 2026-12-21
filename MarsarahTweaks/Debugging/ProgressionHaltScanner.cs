@@ -17,6 +17,7 @@ namespace MarsarahTweaks.Debugging
 		private const bool ScanPickableItemsEnabled = false;
 		private const bool ScanMiningResourcesEnabled = false;
 		private const bool ScanTreesAndLogsEnabled = false;
+		private const bool ScanContainersEnabled = false;
 
 		[HarmonyPatch(typeof(ZNetScene), "Awake")]
 		private static class ZNetScene_Awake_Patch
@@ -41,6 +42,9 @@ namespace MarsarahTweaks.Debugging
 
 					if (ScanTreesAndLogsEnabled)
 						ScanTreesAndLogs(__instance);
+
+					if (ScanContainersEnabled)
+						ScanContainers(__instance);
 				}
 				catch (Exception ex)
 				{
@@ -430,6 +434,65 @@ namespace MarsarahTweaks.Debugging
 			log.Info($"Tree and log scan errors: {errorCount}");
 
 			log.Info("=== TREE AND LOG SCANNER END ===", footer: true);
+		}
+
+		// =======================================================================
+		// Containers
+		// =======================================================================
+
+		private static void ScanContainers(ZNetScene instance)
+		{
+			log.Info("=== CONTAINER SCANNER START ===", header: true);
+			log.Info($"Automatic Progression Halt: {ConfigManager.AutomaticProgressionHaltEnabled.Value}");
+
+			int containerCount = 0;
+			int errorCount = 0;
+
+			HashSet<GameObject> prefabs = CollectPrefabs(instance);
+
+			foreach (GameObject prefab in prefabs.OrderBy(x => x.name, StringComparer.Ordinal))
+			{
+				Container container = prefab.GetComponent<Container>();
+
+				if (container == null) continue;
+
+				containerCount++;
+
+				try
+				{
+					log.Info($"=== CONTAINER BEGIN: {prefab.name} ===");
+
+					log.Info($"Name token: {container.m_name}");
+					log.Info($"Inventory width: {container.m_width}");
+					log.Info($"Inventory height: {container.m_height}");
+					log.Info($"Inventory slots: {container.m_width * container.m_height}");
+					log.Info($"Privacy: {container.m_privacy}");
+					log.Info($"Check guard stone: {container.m_checkGuardStone}");
+					log.Info($"Auto destroy when empty: {container.m_autoDestroyEmpty}");
+
+					log.Info($"Has Piece component: {prefab.GetComponent<Piece>() != null}");
+					log.Info($"Has Destructible component: {prefab.GetComponent<Destructible>() != null}");
+					log.Info($"Has WearNTear component: {prefab.GetComponent<WearNTear>() != null}");
+					log.Info($"Has DropOnDestroyed component: {prefab.GetComponent<DropOnDestroyed>() != null}");
+
+					log.Info($"Destroyed loot prefab: {(container.m_destroyedLootPrefab != null ? container.m_destroyedLootPrefab.name : "None")}");
+
+					LogDropTable(container.m_defaultItems, "Default container loot");
+
+					log.Info($"=== CONTAINER END: {prefab.name} ===");
+				}
+				catch (Exception ex)
+				{
+					errorCount++;
+					log.Error($"Failed to scan Container {prefab.name}: {ex}");
+				}
+			}
+
+			log.Info($"Unique registered prefabs: {prefabs.Count}");
+			log.Info($"Container prefabs: {containerCount}");
+			log.Info($"Container scan errors: {errorCount}");
+
+			log.Info("=== CONTAINER SCANNER END ===", footer: true);
 		}
 
 		// =======================================================================

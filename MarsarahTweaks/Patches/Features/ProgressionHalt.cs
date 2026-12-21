@@ -29,7 +29,8 @@ namespace MarsarahTweaks.Patches.Features
 			{ "Bonemass", new List<string> { "TreasureChest_mountains", "TreasureChest_mountaincave" } },
 			{ "Moder", new List<string> { "TreasureChest_heath", "TreasureChest_plains_stone" } },
 			{ "Yagluth", new List<string> { "TreasureChest_dvergrtower", "TreasureChest_dvergrtown" } },
-			{ "The Queen", new List<string> { "TreasureChest_charredfortress", "TreasureChest_ashland_stone" } }
+			{ "The Queen", new List<string> { "TreasureChest_charredfortress", "TreasureChest_ashland_stone" } },
+			{ "Fader", new List<string> { "loot_deepNorth_Granary", "loot_deepNorth_TimberHall", "Morkhalla_ChestAncient", "shipwreck_vikingship_chest", "TreasureChest_deepnorth_village", "TreasureChest_memorial_buried", "TreasureChest_morkhalla" } }
 		};
 
 		// This method is used by Marsarah UI to check chest hovers
