@@ -2311,20 +2311,32 @@ Deep North:
   Same as above.
 
 
-------------------------- [Boss Halt] ---------------------------
+---------------- [Admin Only Boss Summon] -----------------------
 
 ► Description:
-  Only server admins and the local host can summon bosses or open the entrances to the Queen's lair or Aesir's Edge.
+  Restricts boss summoning and opening the entrances to the Queen's lair or Aesir's Edge to server admins and the local host.
   All players can still participate in boss fights.
   Useful for multiplayer servers that organize scheduled boss fights and want to prevent premature boss progression.
   Works independently of Automatic Progression Halt.
+
+► Available Options:
+  - AllSummons:
+    Restrictions apply to all bosses, regardless of whether they have been defeated.
+
+  - FirstSummonOnly (default):
+    Restrictions apply only to bosses that have not yet been defeated.
+    Everyone can summon previously defeated bosses or open their respective entrances.
+    Resetting a boss's defeat status restores its restrictions.
+
+  - Off:
+    No restrictions.
 
 ► Compatibility:
   Supports character-specific administrator permissions from Server Devcommands.
   Server Devcommands is not required to use this feature.
 
 ► Mid-Game Toggling:
-  Can be enabled/disabled during gameplay.
+  Can be changed during gameplay.
 
 
 ------------------ [Creature Unleveler By Boss] ----------------
@@ -3183,12 +3195,15 @@ v1.12.0
     - Corrected progression restrictions for objects and resources shared across multiple biomes.
 
 - New Features:
-  - Boss Halt
-    - Only server admins and the local host can summon bosses or open the Queen's entrance or the Aesir's Edge.
+  - Admin Only Boss Summon
+    - Restricts boss summoning and opening the entrances to the Queen's lair or Aesir's Edge to server admins and the local host.
+    - AllSummons: Restricts all boss summons.
+    - FirstSummonOnly (default): Restricts summons of undefeated bosses. Everyone can summon previously defeated bosses.
+    - Off: No restrictions.
     - All players can still participate in boss fights.
     - Supports character-specific administrator permissions from Server Devcommands.
     - Works independently of Automatic Progression Halt.
-    - Can be enabled/disabled during gameplay.
+    - Can be changed during gameplay.
 
 v1.11.1
 - Updates:

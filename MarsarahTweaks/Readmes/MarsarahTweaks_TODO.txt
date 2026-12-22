@@ -20,10 +20,13 @@ B. Updates
   
 C. New Features
 ------------------------------
-* Boss Halt:
+* Admin Only Boss Summon:
   - Added an independent, server-synchronized configuration to restrict boss summoning to server admins and the local host.
-  - Restricted access to the Queen's entrance through the same configuration.
-  - Centralized administrator detection for Boss Halt and Portals Per Player.
+  - Includes the entrances to the Queen's lair and Aesir's Edge.
+  - Added three configuration options: AllSummons, FirstSummonOnly (default) and Off.
+  - Allows all players to summon previously defeated bosses when FirstSummonOnly is active.
+  - Restores restrictions when a boss's defeat status is reset.
+  - Supports character-specific administrator permissions from Server Devcommands.
 
 D. Others
 ------------------------------

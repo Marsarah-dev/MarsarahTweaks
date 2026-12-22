@@ -628,14 +628,20 @@ They can be toggled mid-game, unless otherwise specified.
 
 ---
 
-### <strong>🔧 Boss Halt</strong>
+### <strong>🔧 Admin Only Boss Summon</strong>
 
-- Only server admins and the local host can summon bosses or open the entrances to the Queen's lair or Aesir's Edge.
+- Restricts boss summoning and opening the entrances to the Queen's lair or Aesir's Edge to server admins and the local host.
 - All players can still participate in boss fights.
 - Useful for multiplayer servers that organize scheduled boss fights and want to prevent premature boss progression.
 - Supports character-specific administrator permissions from Server Devcommands.
 - Works independently of Automatic Progression Halt.
-- Can be enabled/disabled during gameplay.
+- Can be changed during gameplay.
+
+**🔹 Available options**
+
+- **AllSummons:** Restrictions apply to all bosses, regardless of whether they have been defeated.
+- **FirstSummonOnly (default):** Restrictions apply only to bosses that have not yet been defeated.
+- **Off:** No restrictions.
 
 ---
 

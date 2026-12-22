@@ -11,12 +11,15 @@ v1.12.0
     - Corrected progression restrictions for objects and resources shared across multiple biomes.
 
 - **New Features:**
-  - **Boss Halt**
-    - Only server admins and the local host can summon bosses or open the Queen's entrance or the Aesir's Edge.
+  - **Admin Only Boss Summon**
+    - Restricts boss summoning and opening the entrances to the Queen's lair or Aesir's Edge to server admins and the local host.
+    - AllSummons: Restricts all boss summons.
+    - FirstSummonOnly (default): Restricts summons of undefeated bosses. Everyone can summon previously defeated bosses.
+    - Off: No restrictions.
     - All players can still participate in boss fights.
     - Supports character-specific administrator permissions from Server Devcommands.
     - Works independently of Automatic Progression Halt.
-    - Can be enabled/disabled during gameplay.
+    - Can be changed during gameplay.
 
 v1.11.1
 - **Updates:**

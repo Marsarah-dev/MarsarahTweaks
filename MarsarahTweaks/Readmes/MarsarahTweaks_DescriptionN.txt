@@ -596,14 +596,20 @@ They can be toggled mid-game, unless otherwise specified.
 - [b] Conflicts:[/b] Same as above.
 
 
-[size=4][b]🔧 Boss Halt[/b][/size]
+[size=4][b]🔧 Admin Only Boss Summon[/b][/size]
 
-- Only server admins and the local host can summon bosses or open the entrances to the Queen's lair or Aesir's Edge.
+- Restricts boss summoning and opening the entrances to the Queen's lair or Aesir's Edge to server admins and the local host.
 - All players can still participate in boss fights.
 - Useful for multiplayer servers that organize scheduled boss fights and want to prevent premature boss progression.
 - Supports character-specific administrator permissions from Server Devcommands.
 - Works independently of Automatic Progression Halt.
-- Can be enabled/disabled during gameplay.
+- Can be changed during gameplay.
+
+[b]🔹 Available options[/b]
+
+- [b]AllSummons:[/b] Restrictions apply to all bosses, regardless of whether they have been defeated.
+- [b]FirstSummonOnly (default):[/b] Restrictions apply only to bosses that have not yet been defeated.
+- [b]Off:[/b] No restrictions.
 
 
 [size=4][b]🔧 Creature Unleveler By Boss[/b][/size]
@@ -1043,12 +1049,15 @@ Blaxxun-bloop - for ServerSync
     - Corrected progression restrictions for objects and resources shared across multiple biomes.
 
 - [b]New Features:[/b]
-  - [b]Boss Halt:[/b]
-    - Only server admins and the local host can summon bosses or open the Queen's entrance or the Aesir's Edge.
+  - [b]Admin Only Boss Summon:[/b]
+    - Restricts boss summoning and opening the entrances to the Queen's lair or Aesir's Edge to server admins and the local host.
+    - AllSummons: Restricts all boss summons.
+    - FirstSummonOnly (default): Restricts summons of undefeated bosses. Everyone can summon previously defeated bosses.
+    - Off: No restrictions.
     - All players can still participate in boss fights.
     - Supports character-specific administrator permissions from Server Devcommands.
     - Works independently of Automatic Progression Halt.
-    - Can be enabled/disabled during gameplay.
+    - Can be changed during gameplay.
 
 [size=4][b]v1.11.1[/b][/size]
 - [b]Updates:[/b]
