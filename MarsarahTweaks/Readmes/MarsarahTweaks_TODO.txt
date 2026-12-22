@@ -10,6 +10,14 @@ A. Fixes
   
 B. Updates
 ------------------------------
+* Automatic Progression Halt:
+  - Added full Deep North progression restrictions behind Fader.
+  - Reviewed and expanded prefab coverage across all previous biomes.
+  - Halted Greydwarf drops behind Eikthyr to prevent premature Elder summoning through Ancient Seeds.
+  - Removed restrictions from Forest Crypt Remains to preserve early access to Bone Fragments.
+  - Added progression restrictions for fishing bonus loot without restricting fishing itself.
+  - Corrected progression restrictions for prefabs shared across multiple biomes.
+  - Validated prefab coverage and tested resource acquisition in-game.
 
 C. New Features
 ------------------------------
@@ -22,8 +30,6 @@ E. Test
 
 F. In Progress
 ------------------------------
-* Add/verify Progression Halt for Deep North.
-* Also check potential Elder summon possibility without defeating Eikthyr (ancient seeds are not halted).
 * Add Boss Halt - make it so only server admins can summon a boss.
 
 ============================================================

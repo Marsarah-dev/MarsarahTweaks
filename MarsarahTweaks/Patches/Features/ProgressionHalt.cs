@@ -20,7 +20,7 @@ namespace MarsarahTweaks.Patches.Features
 {
 	internal class ProgressionHalt
 	{
-		private static readonly LogManager log = new LogManager("Progression Halt", LogManager.LogLevel.Info);
+		private static readonly LogManager log = new LogManager("Progression Halt", LogManager.LogLevel.Warning);
 
 		private static readonly HashSet<string> haltedMobPrefabs = new HashSet<string>();
 		private static readonly Dictionary<string, List<string>> chestResourceRestrictions = new Dictionary<string, List<string>>()
@@ -1403,7 +1403,7 @@ namespace MarsarahTweaks.Patches.Features
 			{
 				foreach (GameObject prefab in ZNetScene.instance.m_prefabs)
 				{
-					if (prefab.name.StartsWith(prefabPrefix))
+					if (prefab.name.StartsWith(prefabPrefix) && prefab.name != "dvergrprops_crate_ashlands")
 					{
 						HaltDrops(prefab); // Call the regular HaltDrops with the GameObject
 					}
@@ -1622,7 +1622,7 @@ namespace MarsarahTweaks.Patches.Features
 			{
 				foreach (GameObject prefab in ZNetScene.instance.m_prefabs)
 				{
-					if (prefab.name.StartsWith(prefabPrefix))
+					if (prefab.name.StartsWith(prefabPrefix) && prefab.name != "dvergrprops_crate_ashlands")
 					{
 						RestoreDrops(prefab); // Call the regular RestoreDrops with the GameObject
 					}
