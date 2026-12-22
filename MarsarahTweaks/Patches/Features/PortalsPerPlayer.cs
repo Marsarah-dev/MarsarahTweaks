@@ -14,19 +14,6 @@ namespace MarsarahTweaks.Patches.Features
 		private const string PortalStonePrefabName = "portal_stone";
 		private const string PortalGlacialPrefabName = "portal_glacial";
 
-		private static bool IsAdminOrHost()
-		{
-			//log.Info($"ServerSync admin status: {ConfigManager.IsAdminOrHost}");
-
-			if (CompatibilityManager.TryGetServerDevcommandsAdmin(out bool serverDevcommandsAdmin))
-			{
-				//log.Info($"ServerDevcommands admin status: {serverDevcommandsAdmin}");
-				return serverDevcommandsAdmin;
-			}
-
-			return ConfigManager.IsAdminOrHost;
-		}
-
 		// Limit Portals per player
 		[HarmonyPatch(typeof(Player), nameof(Player.TryPlacePiece))]
 		public static class Portal_LimitPlacement
@@ -51,7 +38,7 @@ namespace MarsarahTweaks.Patches.Features
 		{
 			if (ZNet.instance == null || ZDOMan.instance == null || Player.m_localPlayer == null) return false;
 
-			if (player == Player.m_localPlayer && IsAdminOrHost())
+			if (player == Player.m_localPlayer && AdminStatusChecker.IsAdminOrHost())
 			{
 				log.Info($"Ignoring portal limit for admin/host {player.GetPlayerName()} ({player.GetPlayerID()})");
 				return false;
