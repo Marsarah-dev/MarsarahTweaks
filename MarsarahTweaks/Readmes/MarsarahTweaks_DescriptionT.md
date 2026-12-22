@@ -1,6 +1,6 @@
 # <strong> Marsarah Tweaks </strong>
 
-**Version:** 1.11.1  
+**Version:** 1.12.1  
 **Author:** Marsarah
 
 ---
@@ -24,12 +24,9 @@ If updating from an older version of Marsarah Tweaks that still contained the cu
 
 ## **Development Notes**
 
-**Deep North / Spoiler Note:** Since version 1.9.0, the mod includes support for Deep North gear, resources, weather, creature drops and build pieces across several existing features, along with new balance options.
-I am still playing through the biome myself and want to experience the remaining content without spoilers. More Deep North support, including progression-related features, is planned as I continue my playthrough.
-
 **AI Usage Disclosure:** Marsarah Tweaks grew out of my original MarsarahMod project, whose code I initially wrote myself. 
 AI tools were later used to assist with porting that code into Marsarah Tweaks and are now used as part of my development workflow for tasks such as debugging, refactoring, compatibility updates, researching game API changes, and documentation. 
-Development remains human-directed: I decide what features are added, how they should behave, and I write code, review and test the changes included in releases. The mod's logo was also created using generative AI.
+Development remains human-directed: I decide what features are added, how they should behave, and I write code, review and test the changes included in releases. The mod's logo was created using generative AI.
 
 ---
 
@@ -618,6 +615,7 @@ They can be toggled mid-game, unless otherwise specified.
 - Moder: Plains objects and creatures
 - Yagluth: Mistlands objects and creatures
 - The Queen: Ashlands objects and creatures
+- Fader: Deep North objects and creatures
 
 ---
 
@@ -627,6 +625,17 @@ They can be toggled mid-game, unless otherwise specified.
 - **Note:** Ocean biome resources provide Mountain-tier gear and food (so it makes more sense to halt them behind Bonemass), but this option is here if players still want ocean resources earlier.
 - Toggling mid-game requires **client** relog or reloading area. 
 - **Conflicts:** Same as above.
+
+---
+
+### <strong>🔧 Boss Halt</strong>
+
+- Only server admins and the local host can summon bosses or open the entrances to the Queen or Aesir's Edge.
+- All players can still participate in boss fights.
+- Useful for multiplayer servers that organize scheduled boss fights and want to prevent premature boss progression.
+- Supports character-specific administrator permissions from Server Devcommands.
+- Works independently of Automatic Progression Halt.
+- Can be enabled/disabled during gameplay.
 
 ---
 
@@ -1058,8 +1067,6 @@ All other resource stack sizes remain unchanged.
 ## <strong> 🔮 Future Plans </strong>
 
 Marsarah Tweaks will continue to receive new gameplay, balance, grind-reduction and quality-of-life options over time.
-
-Deep North support will continue to expand as I progress through the biome, including build-piece costs, Automatic Progression Halt, Creature Unleveler and other relevant systems not yet covered by the mod.
 
 UI development will continue separately in **MarsarahUI**, while new custom build pieces and functional placeable objects will be developed in **MarsarahBuildPieces**.
 

@@ -1,5 +1,23 @@
 ## <strong> 📜 Version History </strong>
 
+v1.12.0
+- **Updates:**
+  - **Automatic Progression Halt**
+    - Added full Deep North progression restrictions behind Fader.
+    - Expanded progression restrictions across all previous biomes (added extra prefabs to the halt).
+    - Restricted Greydwarf drops until Eikthyr is defeated to prevent premature Elder summoning through Ancient Seeds.
+    - Removed progression restrictions from Forest Crypt Remains to preserve early access to Bone Fragments.
+    - Added progression restrictions for fishing bonus loot without restricting fishing itself.
+    - Corrected progression restrictions for objects and resources shared across multiple biomes.
+
+- **New Features:**
+  - **Boss Halt**
+    - Only server admins and the local host can summon bosses or open the Queen's entrance or the Aesir's Edge.
+    - All players can still participate in boss fights.
+    - Supports character-specific administrator permissions from Server Devcommands.
+    - Works independently of Automatic Progression Halt.
+    - Can be enabled/disabled during gameplay.
+
 v1.11.1
 - **Updates:**
   - **Cheaper Build Pieces Amounts**

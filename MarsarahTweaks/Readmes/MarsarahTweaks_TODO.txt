@@ -17,8 +17,12 @@ B. Updates
   - Removed restrictions from Forest Crypt Remains to preserve early access to Bone Fragments.
   - Added progression restrictions for fishing bonus loot without restricting fishing itself.
   - Corrected progression restrictions for prefabs shared across multiple biomes.
-  - Validated prefab coverage and tested resource acquisition in-game.
-
+  
+* Boss Halt:
+  - Added an independent, server-synchronized configuration to restrict boss summoning to server admins and the local host.
+  - Restricted access to the Queen's entrance through the same configuration.
+  - Centralized administrator detection for Boss Halt and Portals Per Player.
+  
 C. New Features
 ------------------------------
 
@@ -30,7 +34,6 @@ E. Test
 
 F. In Progress
 ------------------------------
-* Add Boss Halt - make it so only server admins can summon a boss.
 
 ============================================================
 TO IMPLEMENT

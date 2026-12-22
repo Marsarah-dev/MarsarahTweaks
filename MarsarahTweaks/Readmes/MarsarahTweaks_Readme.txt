@@ -1,4 +1,4 @@
-Marsarah Tweaks v1.11.1
+Marsarah Tweaks v1.12.1
 ================================================================
 This mod is a port of my previous project, MarsarahMod which is now deprecated. It features numerous code optimizations and fixes, along with ServerSync integration and several new features.
 This mod changes many aspects of the game so it's advised to look through and read the description or the config file, to decide which features to enable and which to turn off.  
@@ -20,14 +20,11 @@ If updating from an older version of Marsarah Tweaks that still contained the cu
 
 DEVELOPMENT NOTES
 ================================================================
-DEEP NORTH / SPOILER NOTE:
-Deep North support is being added progressively. Since version 1.9.0, the mod includes changes to Deep North gear recipes, upgrades, armor stats, weapon balance, creature drops, trophy rates, weather, resources and build-piece costs.
-I am still playing through the new biome myself and want to experience the remaining content without spoiling it. Features such as Automatic Progression Halt and Creature Unleveler will be reviewed for Deep North as I progress further.
 
 AI USAGE DISCLOSURE:
 Marsarah Tweaks grew out of my original MarsarahMod project, whose code I initially wrote myself. AI tools were later used to assist with porting that code into Marsarah Tweaks and are now used as part of my development workflow for tasks such as debugging, refactoring, compatibility updates, researching game API changes, and documentation.
 
-Development remains human-directed: I decide what features are added, how they should behave, and I write code, review and test the changes included in releases. The mod's logo was also created using generative AI.
+Development remains human-directed: I decide what features are added, how they should behave, and I write code, review and test the changes included in releases. The mod's logo was created using generative AI.
 
 
 RELATED MARSARAH MODS
@@ -2298,6 +2295,7 @@ Deep North:
 - Moder: Plains objects and creatures
 - Yagluth: Mistlands objects and creatures
 - The Queen: Ashlands objects and creatures
+- Fader: Deep North objects and creatures
 
 
 ------------------- [Halt Ocean Behind Elder] ------------------
@@ -2311,6 +2309,22 @@ Deep North:
 
 ► Conflicts:
   Same as above.
+
+
+------------------------- [Boss Halt] ---------------------------
+
+► Description:
+  Only server admins and the local host can summon bosses or open the entrances to the Queen or Aesir's Edge.
+  All players can still participate in boss fights.
+  Useful for multiplayer servers that organize scheduled boss fights and want to prevent premature boss progression.
+  Works independently of Automatic Progression Halt.
+
+► Compatibility:
+  Supports character-specific administrator permissions from Server Devcommands.
+  Server Devcommands is not required to use this feature.
+
+► Mid-Game Toggling:
+  Can be enabled/disabled during gameplay.
 
 
 ------------------ [Creature Unleveler By Boss] ----------------
@@ -3157,6 +3171,24 @@ All other resource stack sizes remain unchanged.
 
 VERSION HISTORY
 ================================================================
+
+v1.12.0
+- Updates:
+  - Automatic Progression Halt
+    - Added full Deep North progression restrictions behind Fader.
+    - Expanded progression restrictions across all previous biomes (added extra prefabs to the halt).
+    - Restricted Greydwarf drops until Eikthyr is defeated to prevent premature Elder summoning through Ancient Seeds.
+    - Removed progression restrictions from Forest Crypt Remains to preserve early access to Bone Fragments.
+    - Added progression restrictions for fishing bonus loot without restricting fishing itself.
+    - Corrected progression restrictions for objects and resources shared across multiple biomes.
+
+- New Features:
+  - Boss Halt
+    - Only server admins and the local host can summon bosses or open the Queen's entrance or the Aesir's Edge.
+    - All players can still participate in boss fights.
+    - Supports character-specific administrator permissions from Server Devcommands.
+    - Works independently of Automatic Progression Halt.
+    - Can be enabled/disabled during gameplay.
 
 v1.11.1
 - Updates:
