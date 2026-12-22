@@ -4,7 +4,7 @@ namespace MarsarahTweaks.Patches
 {
 	public static class AdminStatusChecker
 	{
-		private static readonly LogManager log = new LogManager("Admin Status Checker", LogManager.LogLevel.Warning);
+		private static readonly LogManager log = new LogManager("Admin Status Checker", LogManager.LogLevel.Info);
 
 		public static bool IsAdminOrHost()
 		{

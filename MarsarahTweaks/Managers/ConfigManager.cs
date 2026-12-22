@@ -74,6 +74,13 @@ namespace MarsarahTweaks.Managers
 			public const string AllSupportedPieces = "Lights, Fires, Stoves & Hot Tubs";
 		}
 
+		public enum BossHaltOption
+		{
+			AdminOnly,
+			FirstSummonOnly,
+			Off
+		}
+
 		// Grouped Config Metadata (for easy expansion)
 		public static class Configs
 		{
@@ -115,7 +122,7 @@ namespace MarsarahTweaks.Managers
 			// Features
 			public static readonly ConfigMetadata ProgressionHalt = new ConfigMetadata("Automatic Progression Halt", "Creatures and objects do not drop any items unless the previous biome boss has been defeated. (Toggling mid-game requires CLIENT relog or reloading area)", ConfigSections.Features, 190);
 			public static readonly ConfigMetadata ProgressionHaltOceanElder = new ConfigMetadata("Halt Ocean Behind Elder", "Ocean resources are halted by The Elder instead of the default Bonemass. Requires Progression Halt Enabled. (Toggling mid-game requires CLIENT relog or reloading area)", ConfigSections.Features, 180);
-			public static readonly ConfigMetadata BossHalt = new ConfigMetadata("Boss Halt", "Only server admins or the local host can summon bosses or open boss doors. Works independently of Automatic Progression Halt.", ConfigSections.Features, 175);
+			public static readonly ConfigMetadata BossHalt = new ConfigMetadata("Boss Halt", "Restricts boss summoning and opening boss doors. AdminOnly: Only server admins and the local host can summon bosses. FirstSummonOnly: Everyone can summon previously defeated bosses. Off: No restrictions. Works independently of Automatic Progression Halt.", ConfigSections.Features, 175);
 			public static readonly ConfigMetadata CreatureUnleveler = new ConfigMetadata("Creature Unleveler By Boss", "Increases chance of creatures to spawn with a star or two after defeating their relevant biome boss", ConfigSections.Features, 170);
 			public static readonly ConfigMetadata RaidsModifications = new ConfigMetadata("No End-game Raids in Early Biomes", "Mistlands and Ashlands raids do not occur in the first four biomes", ConfigSections.Features, 160);
 			public static readonly ConfigMetadata StopNighttimeInvasion = new ConfigMetadata("Stop Nighttime Invasion", "Fulings, Seeker and Charred no longer spawn in early biomes at night. (Fulings spawn in Mountains and Seeker and Charred spawn in Plains)", ConfigSections.Features, 150);
@@ -197,7 +204,7 @@ namespace MarsarahTweaks.Managers
 		// Features
 		public static ConfigEntry<bool> AutomaticProgressionHaltEnabled;
 		public static ConfigEntry<bool> HaltOceanBehindElderEnabled;
-		public static ConfigEntry<bool> BossHaltEnabled;
+		public static ConfigEntry<BossHaltOption> BossHaltMode;
 		public static ConfigEntry<bool> CreatureUnlevelerEnabled;
 		public static ConfigEntry<bool> NoEndRaidsInEarlyBiomesEnabled;
 		public static ConfigEntry<bool> StopNighttimeInvasionEnabled;
@@ -283,7 +290,7 @@ namespace MarsarahTweaks.Managers
 			// ===== Features
 			AutomaticProgressionHaltEnabled = CreateConfig(Configs.ProgressionHalt, true);
 			HaltOceanBehindElderEnabled = CreateConfig(Configs.ProgressionHaltOceanElder, false);
-			BossHaltEnabled = CreateConfig(Configs.BossHalt, true);
+			BossHaltMode = CreateConfig(Configs.BossHalt, BossHaltOption.FirstSummonOnly);
 			CreatureUnlevelerEnabled = CreateConfig(Configs.CreatureUnleveler, true);
 			NoEndRaidsInEarlyBiomesEnabled = CreateConfig(Configs.RaidsModifications, true);
 			StopNighttimeInvasionEnabled = CreateConfig(Configs.StopNighttimeInvasion, true);

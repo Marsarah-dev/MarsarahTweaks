@@ -59,16 +59,21 @@ namespace MarsarahTweaks.Patches.Features
 
 		private static bool ShouldHaltBoss(OfferingBowl altar, Humanoid user)
 		{
-			if (!ConfigManager.BossHaltEnabled.Value) return false;
+			if (ConfigManager.BossHaltMode.Value == ConfigManager.BossHaltOption.Off) return false;
 			if (altar.m_bossPrefab == null) return false;
 			if (!(user is Player player) || player != Player.m_localPlayer) return false;
+
+			Character boss = altar.m_bossPrefab.GetComponent<Character>();
+
+			if (boss != null && CanAnyoneSummon(boss.m_defeatSetGlobalKey)) return false;
+
 			if (AdminStatusChecker.IsAdminOrHost())
 			{
 				log.Info($"Allowed {player.GetPlayerName()} to summon {altar.m_bossPrefab.name}");
 				return false;
 			}
 
-			player.Message(MessageHud.MessageType.Center, "Only server admins can summon bosses.");
+			player.Message(MessageHud.MessageType.Center, "Only server admins can summon this boss.");
 			log.Info($"Prevented {player.GetPlayerName()} from summoning {altar.m_bossPrefab.name}");
 
 			return true;
@@ -76,9 +81,11 @@ namespace MarsarahTweaks.Patches.Features
 
 		private static bool ShouldHaltQueenDoor(Door door, Humanoid user)
 		{
-			if (!ConfigManager.BossHaltEnabled.Value) return false;
+			if (ConfigManager.BossHaltMode.Value == ConfigManager.BossHaltOption.Off) return false;
 			if (door.m_name != "$piece_queendoor") return false;
 			if (!(user is Player player) || player != Player.m_localPlayer) return false;
+			if (CanAnyoneSummon("defeated_queen")) return false;
+
 			if (AdminStatusChecker.IsAdminOrHost())
 			{
 				log.Info($"Allowed {player.GetPlayerName()} to open the Queen's door");
@@ -89,6 +96,15 @@ namespace MarsarahTweaks.Patches.Features
 			log.Info($"Prevented {player.GetPlayerName()} from opening the Queen's door");
 
 			return true;
+		}
+
+		private static bool CanAnyoneSummon(string globalKey)
+		{
+			if (ConfigManager.BossHaltMode.Value != ConfigManager.BossHaltOption.FirstSummonOnly) return false;
+			if (string.IsNullOrEmpty(globalKey)) return false;
+			if (ZoneSystem.instance == null) return false;
+
+			return ZoneSystem.instance.GetGlobalKey(globalKey);
 		}
 	}
 }
