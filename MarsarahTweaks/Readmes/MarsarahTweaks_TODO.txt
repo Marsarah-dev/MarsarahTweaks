@@ -18,13 +18,12 @@ B. Updates
   - Added progression restrictions for fishing bonus loot without restricting fishing itself.
   - Corrected progression restrictions for prefabs shared across multiple biomes.
   
+C. New Features
+------------------------------
 * Boss Halt:
   - Added an independent, server-synchronized configuration to restrict boss summoning to server admins and the local host.
   - Restricted access to the Queen's entrance through the same configuration.
   - Centralized administrator detection for Boss Halt and Portals Per Player.
-  
-C. New Features
-------------------------------
 
 D. Others
 ------------------------------

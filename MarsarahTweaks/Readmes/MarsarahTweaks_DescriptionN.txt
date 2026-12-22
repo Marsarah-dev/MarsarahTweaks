@@ -1,6 +1,6 @@
 [size=5][b]Marsarah Tweaks[/b][/size]
 
-[b]Version:[/b] 1.12.1
+[b]Version:[/b] 1.12.0
 [b]Author:[/b] Marsarah  
 
 [line]
@@ -598,7 +598,7 @@ They can be toggled mid-game, unless otherwise specified.
 
 [size=4][b]🔧 Boss Halt[/b][/size]
 
-- Only server admins and the local host can summon bosses or open the entrances to the Queen or Aesir's Edge.
+- Only server admins and the local host can summon bosses or open the entrances to the Queen's lair or Aesir's Edge.
 - All players can still participate in boss fights.
 - Useful for multiplayer servers that organize scheduled boss fights and want to prevent premature boss progression.
 - Supports character-specific administrator permissions from Server Devcommands.
@@ -1036,7 +1036,7 @@ Blaxxun-bloop - for ServerSync
 - [b]Updates:[/b]
   - [b]Automatic Progression Halt:[/b]
     - Added full Deep North progression restrictions behind Fader.
-    - Expanded progression restrictions across all previous biomes (added extra prefabs to the halt).
+    - Expanded progression restrictions across all previous biomes.
     - Restricted Greydwarf drops until Eikthyr is defeated to prevent premature Elder summoning through Ancient Seeds.
     - Removed progression restrictions from Forest Crypt Remains to preserve early access to Bone Fragments.
     - Added progression restrictions for fishing bonus loot without restricting fishing itself.

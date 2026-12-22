@@ -1,4 +1,4 @@
-Marsarah Tweaks v1.12.1
+Marsarah Tweaks v1.12.0
 ================================================================
 This mod is a port of my previous project, MarsarahMod which is now deprecated. It features numerous code optimizations and fixes, along with ServerSync integration and several new features.
 This mod changes many aspects of the game so it's advised to look through and read the description or the config file, to decide which features to enable and which to turn off.  
@@ -2314,7 +2314,7 @@ Deep North:
 ------------------------- [Boss Halt] ---------------------------
 
 ► Description:
-  Only server admins and the local host can summon bosses or open the entrances to the Queen or Aesir's Edge.
+  Only server admins and the local host can summon bosses or open the entrances to the Queen's lair or Aesir's Edge.
   All players can still participate in boss fights.
   Useful for multiplayer servers that organize scheduled boss fights and want to prevent premature boss progression.
   Works independently of Automatic Progression Halt.
@@ -3176,7 +3176,7 @@ v1.12.0
 - Updates:
   - Automatic Progression Halt
     - Added full Deep North progression restrictions behind Fader.
-    - Expanded progression restrictions across all previous biomes (added extra prefabs to the halt).
+    - Expanded progression restrictions across all previous biomes.
     - Restricted Greydwarf drops until Eikthyr is defeated to prevent premature Elder summoning through Ancient Seeds.
     - Removed progression restrictions from Forest Crypt Remains to preserve early access to Bone Fragments.
     - Added progression restrictions for fishing bonus loot without restricting fishing itself.

@@ -1,6 +1,6 @@
 # <strong> Marsarah Tweaks </strong>
 
-**Version:** 1.12.1  
+**Version:** 1.12.0  
 **Author:** Marsarah
 
 ---
@@ -630,7 +630,7 @@ They can be toggled mid-game, unless otherwise specified.
 
 ### <strong>🔧 Boss Halt</strong>
 
-- Only server admins and the local host can summon bosses or open the entrances to the Queen or Aesir's Edge.
+- Only server admins and the local host can summon bosses or open the entrances to the Queen's lair or Aesir's Edge.
 - All players can still participate in boss fights.
 - Useful for multiplayer servers that organize scheduled boss fights and want to prevent premature boss progression.
 - Supports character-specific administrator permissions from Server Devcommands.
