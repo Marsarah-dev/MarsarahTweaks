@@ -5,7 +5,7 @@ namespace MarsarahTweaks.Patches.Features
 {
 	internal class BossHalt
 	{
-		private static readonly LogManager log = new LogManager("Boss Halt", LogManager.LogLevel.Info);
+		private static readonly LogManager log = new LogManager("Boss Halt", LogManager.LogLevel.Warning);
 
 		[HarmonyPatch(typeof(OfferingBowl), nameof(OfferingBowl.Interact))]
 		static class OfferingBowlInteract_Patch
@@ -65,7 +65,11 @@ namespace MarsarahTweaks.Patches.Features
 
 			Character boss = altar.m_bossPrefab.GetComponent<Character>();
 
-			if (boss != null && CanAnyoneSummon(boss.m_defeatSetGlobalKey)) return false;
+			if (boss != null && CanAnyoneSummon(boss.m_defeatSetGlobalKey))
+			{
+				log.Info($"Allowed {player.GetPlayerName()} to summon previously defeated boss {altar.m_bossPrefab.name}");
+				return false;
+			}
 
 			if (AdminStatusChecker.IsAdminOrHost())
 			{
@@ -84,7 +88,12 @@ namespace MarsarahTweaks.Patches.Features
 			if (ConfigManager.BossHaltMode.Value == ConfigManager.BossHaltOption.Off) return false;
 			if (door.m_name != "$piece_queendoor") return false;
 			if (!(user is Player player) || player != Player.m_localPlayer) return false;
-			if (CanAnyoneSummon("defeated_queen")) return false;
+
+			if (CanAnyoneSummon("defeated_queen"))
+			{
+				log.Info($"Allowed {player.GetPlayerName()} to open the Queen's door because the Queen has already been defeated");
+				return false;
+			}
 
 			if (AdminStatusChecker.IsAdminOrHost())
 			{
@@ -104,7 +113,10 @@ namespace MarsarahTweaks.Patches.Features
 			if (string.IsNullOrEmpty(globalKey)) return false;
 			if (ZoneSystem.instance == null) return false;
 
-			return ZoneSystem.instance.GetGlobalKey(globalKey);
+			bool bossDefeated = ZoneSystem.instance.GetGlobalKey(globalKey);
+			log.Info($"Global key: {globalKey} | Boss defeated: {bossDefeated}");
+
+			return bossDefeated;
 		}
 	}
 }
