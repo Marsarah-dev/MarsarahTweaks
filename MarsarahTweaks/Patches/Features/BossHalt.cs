@@ -5,7 +5,7 @@ namespace MarsarahTweaks.Patches.Features
 {
 	internal class BossHalt
 	{
-		private static readonly LogManager log = new LogManager("Boss Halt", LogManager.LogLevel.Warning);
+		private static readonly LogManager log = new LogManager("Boss Halt", LogManager.LogLevel.Info);
 
 		[HarmonyPatch(typeof(OfferingBowl), nameof(OfferingBowl.Interact))]
 		static class OfferingBowlInteract_Patch

@@ -8,15 +8,28 @@ namespace MarsarahTweaks.Patches
 
 		public static bool IsAdminOrHost()
 		{
-			log.Info($"ServerSync admin status: {ConfigManager.IsAdminOrHost}");
+			if (ZNet.instance == null) return false;
+			
+			bool isHost = ZNet.instance.IsServer();
+			bool vanillaAdmin = ZNet.instance.LocalPlayerIsAdminOrHost();
+			bool serverSyncAdmin = ConfigManager.IsAdminOrHost;
+			bool hasServerDevcommandsAdmin = CompatibilityManager.TryGetServerDevcommandsAdmin(out bool serverDevcommandsAdmin);
 
-			if (CompatibilityManager.TryGetServerDevcommandsAdmin(out bool serverDevcommandsAdmin))
+			log.Info($"Host: {isHost}");
+			log.Info($"Current server dedicated: {ZNet.instance.IsCurrentServerDedicated()}");
+			log.Info($"Vanilla admin status: {vanillaAdmin}");
+			log.Info($"ServerSync admin status: {serverSyncAdmin}");
+			log.Info($"Server Devcommands status available: {hasServerDevcommandsAdmin}");
+			log.Info($"Server Devcommands admin status: {serverDevcommandsAdmin}");
+
+			if (isHost) return true;
+
+			if (hasServerDevcommandsAdmin)
 			{
-				log.Info($"ServerDevcommands admin status: {serverDevcommandsAdmin}");
 				return serverDevcommandsAdmin;
 			}
 
-			return ConfigManager.IsAdminOrHost;
+			return serverSyncAdmin;
 		}
 	}
 }
